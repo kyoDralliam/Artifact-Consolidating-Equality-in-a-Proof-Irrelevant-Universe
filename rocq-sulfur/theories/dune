@@ -1,0 +1,5 @@
+(rocq.theory
+ (name Sulfur)
+ (package rocq-sulfur)
+ (theories Ltac2 Equations Stdlib Utils)
+ (plugins rocq-sulfur.plugin))
