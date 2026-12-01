@@ -1,6 +1,0 @@
-(library
- (name metaprog)
- (public_name rocq-sulfur.metaprog)
- (flags
-  (:standard -warn-error +A -w -27-32-69))
- (libraries rocq-runtime.vernac rocq-runtime.tactics))

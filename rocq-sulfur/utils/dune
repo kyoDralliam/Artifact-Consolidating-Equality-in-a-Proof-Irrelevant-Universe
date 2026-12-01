@@ -1,4 +1,0 @@
-(rocq.theory
- (name Utils)
- (package rocq-sulfur)
- (theories Stdlib Equations))
