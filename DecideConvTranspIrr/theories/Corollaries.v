@@ -21,26 +21,26 @@ Proof.
   destruct j; try (exact tt).
   - destruct H as (RΓ & RAA).
     specialize (RAA _ _ _ _ (IdRed RΓ)).
-    rasimpl in RAA.
+    ssimpl in RAA.
     assumption.
   - destruct H as (RΓ & RAB).
     specialize (RAB _ _ _ _ (IdRed RΓ)).
-    rasimpl in RAB.
+    ssimpl in RAB.
     assumption.
   - destruct H as (RΓ & RAA & Rtt).
     specialize (Rtt _ _ _ _ (IdRed RΓ)).
-    unshelve (eapply irrelevance_eq in Rtt > [rasimpl in Rtt; eexists; eassumption|..]).
+    unshelve (eapply irrelevance_eq in Rtt > [ssimpl in Rtt; eexists; eassumption|..]).
     specialize (RAA _ _ _ _ (IdRed RΓ)).
-    rasimpl in RAA.
+    ssimpl in RAA.
     assumption.
-    all: rasimpl; reflexivity.
+    all: ssimpl; reflexivity.
   - destruct H as (RΓ & RAA & Rtt).
     specialize (Rtt _ _ _ _ (IdRed RΓ)).
-    unshelve (eapply irrelevance_eq in Rtt > [rasimpl in Rtt; eexists; eassumption|..]).
+    unshelve (eapply irrelevance_eq in Rtt > [ssimpl in Rtt; eexists; eassumption|..]).
     specialize (RAA _ _ _ _ (IdRed RΓ)).
-    rasimpl in RAA.
+    ssimpl in RAA.
     assumption.
-    all: rasimpl; reflexivity.
+    all: ssimpl; reflexivity.
 Qed.
 
 (* ** Coherence *)
@@ -403,16 +403,16 @@ Proof.
     tmcstr.
     sym; trans.
     1:{
-      rasimpl; eapply convTmConv > [|sym; tea].
+      ssimpl; eapply convTmConv > [|sym; tea].
       eapply convTmConvert.
       2:{  dispatch⟦@meta_conv⟧.
         1: tmcstr; tea.
         1: wk with (ρ := ↑) in wfx; tea; tc.
-        now rasimpl.  }
-      replace Cod2 with Cod2[sid] > [|now rasimpl].
+        now ssimpl.  }
+      replace Cod2 with Cod2[sid] > [|now ssimpl].
       eapply tyconv_conv_subst; tea.
       econstructor.
-      2: rasimpl; unfold sid, scons; tea.
+      2: ssimpl; unfold sid, scons; tea.
       eapply conv_subst_pointwise > [eapply conv_subst_refl| solve_subst_eq| reflexivity].
       eapply wf_subst_sshift; boundary.
     }
@@ -422,13 +422,13 @@ Proof.
     + (wk; tea) > [boundary|tc].
     + wk with (ρ := up_ren ↑) in hcod > [boundary| tea|tc].
     + wk with (ρ := ↑) in wfx; tea; tc.
-    + rasimpl.
+    + ssimpl.
       enough (h : ⟦Γ,, Dom1 # sDom ⊢ Cod1 [tConvert sDom Dom2 ⟨ ↑ ⟩ Dom1 ⟨ ↑ ⟩ (tRel 0) .: sshift] ≡ Cod1[sid] # s0⟧).
-      1: now rasimpl in h.
+      1: now ssimpl in h.
       eapply tyconv_conv_subst.
       1: tmcstr; boundary.
       econstructor.
-      2: rasimpl; unfold sid, scons; tea.
+      2: ssimpl; unfold sid, scons; tea.
       eapply conv_subst_pointwise > [eapply conv_subst_refl| solve_subst_eq| reflexivity].
       eapply wf_subst_sshift; boundary.
   - eapply convert_inversion in H'; repeat (destruct H' as (? & H')).
@@ -451,7 +451,7 @@ Proof.
     tmcstr; tea.
 Qed.
 
-    (* TODO: also prove SR for types (forall `(h : ⟦Γ ⊢ t # s⟧), ⟦Γ ⊢ t ≡ u # s⟧). *)
+
 
 
 (* Decidability of conversion (naive) *)
@@ -463,7 +463,7 @@ Proof.
   apply DeclToDn in hB; destruct hB as [NfB hB].
   destruct (eq_dec NfA NfB).
   + left; subst; eapply (Deep.toConv hA); tea.
-  + right; intros [Nf [hA' hB']]%DeclToDn.
+  + right; intros [Nf [hA' hB'] ]%DeclToDn.
     assert (eqA := Deep.Det hA _ hA').
     assert (eqB := Deep.Det hB _ hB').
     subst; eauto.
@@ -480,7 +480,7 @@ Proof.
   assert (eqA := Deep.Det hA1 _ hA2); subst.
   destruct (eq_dec nft nfu).
   + left; subst; eapply (fst (Deep.toConv ht _ _ hu)).
-  + right; intros [NfA [nf [ht' hu']]]%DeclToDn.
+  + right; intros [NfA [nf [ht' hu'] ] ]%DeclToDn.
     assert (eq := Deep.Det hA1 _ (Deep.Boundary ht')); subst.
     assert (eq := Deep.Det hA1 _ (Deep.Boundary hu')); subst.
     assert (eqt := Deep.Det ht _ _ ht'); destruct eqt.
@@ -494,7 +494,7 @@ Print Assumptions conv_dec_tm.
 
 Lemma noWhneConvert `(wty : ⟦Γ ⊢ tConvert s A B t ⦂ C # s'⟧) `(H : whne Γ (tConvert s A B t) ⇓) : False.
 Proof.
-  apply convert_inversion in wty; destruct wty as ([? [dnA dnB]]%DeclToDn & ? & ? & ?); subst.
+  apply convert_inversion in wty; destruct wty as ([? [dnA dnB] ]%DeclToDn & ? & ? & ?); subst.
   dependent destruction H.
   eapply Deep.Det in dnA; forward dnA 2; tea.
   eapply Deep.Det in dnB; forward dnB 2; tea.

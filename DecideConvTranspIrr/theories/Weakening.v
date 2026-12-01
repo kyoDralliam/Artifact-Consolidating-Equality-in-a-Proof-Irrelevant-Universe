@@ -95,7 +95,7 @@ Lemma up_wk_wf'
   : `(Γ ,, B # s' ⊢wk up_ren ρ ⦂ Δ ,, A # s).
 Proof.
   dependent destruction H.
-  assert (A⟨ρ⟩⟨↑⟩ = B⟨↑⟩) by now rasimpl.
+  assert (A⟨ρ⟩⟨↑⟩ = B⟨↑⟩) by now ssimpl.
   eapply wk_tm_inj in H1.
   1: subst; now apply up_wk_wf.
   eapply rshift_wf.

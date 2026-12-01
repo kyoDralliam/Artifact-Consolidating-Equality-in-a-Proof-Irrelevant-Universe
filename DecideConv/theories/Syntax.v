@@ -1,4 +1,5 @@
 From MetaMLTT Require Import Prelude.
+From Utils Require Export Generalities.
 From Sulfur Require Export All.
 From Corelib Require Import CMorphisms.
 
@@ -9,7 +10,7 @@ Variant sort : Set :=
 
 Derive NoConfusion EqDec for sort.
 
-Sulfur Generate
+Sulfur Syntax
 {{
   tm(tRel) : Type
 
@@ -51,9 +52,9 @@ Sulfur Generate
 }}.
 
 (* FIXME (should be automatic) *)
-Ltac2 Set aunfold_list as old := fun () => List.append (constants up_ren, up_subst) (old ()).
+Ltac2 Set sunfold_list as old := fun () => List.append (constants up_ren, up_subst) (old ()).
 From Ltac2 Require Import Rewrite.
-Ltac2 Set rasimpl_matches := fun () => Strategy.choice (Strategy.matches pat:(rename _ _)) (Strategy.matches pat:(substitute _ _)).
+Ltac2 Set ssimpl_matches := fun () => Strategy.choice (Strategy.matches pat:(rename _ _)) (Strategy.matches pat:(substitute _ _)).
 
 
 (** Solve equational goal between substitution using sulfur *)
@@ -82,15 +83,15 @@ Module Import UntypedNotations.
   Abbreviation eta_expand sD Dom Cod f := (tApp sD Dom⟨↑⟩ Cod⟨up_ren ↑⟩ f⟨↑⟩ (tRel 0)).
 End UntypedNotations.
 
-Ltac2 Notation "rasimpl" "in" "*" := List.iter (fun (i,_,_) => try (rasimpl in $i)) (Control.hyps ()).
+Ltac2 Notation "ssimpl" "in" "*" := List.iter (fun (i,_,_) => try (ssimpl in $i)) (Control.hyps ()).
 
 Lemma rename_comp : forall t ρ τ, t ⟨ ρ >>r τ ⟩ = t ⟨ τ ⟩ ⟨ ρ ⟩.
 Proof.
-  now rasimpl.
+  now ssimpl.
 Qed.
 
 Lemma up_ren_subst_eq : `{t⟨up_ren ρ⟩ = t[tRel 0 .:s ↑ >>r ρ]}.
-Proof. intros; rasimpl; reflexivity. Qed.
+Proof. intros; ssimpl; reflexivity. Qed.
 
 Module ProperDecl.
 Import RelationClasses Morphisms.

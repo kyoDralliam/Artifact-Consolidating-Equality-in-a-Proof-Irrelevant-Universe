@@ -34,7 +34,7 @@ Proof.
   { eauto with typing boundary. }
 
   assert (RCodNow := RCod (Γ ,, Dom # s) extwf S _ (tRel 0) (tRel 0) ltac2:(apply ReflectVar0; reflexivity)).
-  rasimpl in RCodNow.
+  ssimpl in RCodNow.
   assert (CodConv := LRToDecl RCodNow).
 
   eapply (@Props.Substitution.chCtx ConvTy) in CodConv as CodConvSym
@@ -53,7 +53,7 @@ Proof.
     1-2: refl; eapply convTyPi; eassumption.
     - intros.
       eapply (RCod _ wf0 ρ _) in raa'.
-      rasimpl in raa'.
+      ssimpl in raa'.
       assumption.
 Qed.
 
@@ -83,7 +83,7 @@ Proof.
   { eapply LRToDnTy. eapply (RCod (Γ ,, Dom # s) extwf S _ (tRel 0) (tRel 0)).
     apply ReflectVar0. reflexivity. }
   destruct CodDnTy as (? & CodDnTy).
-  rasimpl in CodDnTy.
+  ssimpl in CodDnTy.
   apply NTy.Correct in CodDnTy as CodConv. cbn in CodConv.
 
   apply NTy.Sym, NTy.Correct in CodDnTy as CodConvSym. cbn in CodConvSym.
@@ -111,8 +111,8 @@ Proof.
   eassert _ as K > [|exists (K a a' RArg)].
   1:{ intros ?? r.
       eapply irrelevance_eq, (RCod _ wf rid _) in r.
-      rasimpl in r. assumption.
-      1-2: rasimpl; reflexivity. }
+      ssimpl in r. assumption.
+      1-2: ssimpl; reflexivity. }
 
   destruct (decideSProp sP) as [isSProp|notSProp].
   - subst; lr_easy_invert '(PiRed RDom RCod).
@@ -134,10 +134,10 @@ Proof.
     destruct RFun.
     eapply LR_RredstableR. eapply LR_RredstableL.
     eapply irrelevance_eq > [..|unshelve (eapply (do_app _ wf rid _ a a'))].
-    1-2: rasimpl; reflexivity.
+    1-2: ssimpl; reflexivity.
     eapply irrelevance_eq > [..|eassumption].
-    1-2: rasimpl; reflexivity.
-    all: rasimpl.
+    1-2: ssimpl; reflexivity.
+    all: ssimpl.
     + eapply redsAppCong, WfRedTm.red; tea.
     + apply convTmAppCong.
       * refl. eassumption.
@@ -179,7 +179,7 @@ Proof.
   eassert _ as CodConv.
   { eapply LRToDecl. eapply (RCod (Γ ,, Dom # s) extwf S _ (tRel 0) (tRel 0)).
     apply ReflectVar0. reflexivity.  }
-  rasimpl in CodConv.
+  ssimpl in CodConv.
 
   eapply (@Props.Substitution.chCtx ConvTy) in CodConv as CodConvSym
   > [|eapply Props.convctx_conv1; eassumption].
@@ -189,7 +189,7 @@ Proof.
   { eapply Reify. unshelve (eapply (RBody (Γ ,, Dom # s) extwf S _ (tRel 0) (tRel 0))).
     apply ReflectVar0; reflexivity. }
   destruct BodyDnTm as (? & ? & BodyDnTm).
-  rasimpl in BodyDnTm.
+  ssimpl in BodyDnTm.
 
   apply NTm.Correct in BodyDnTm as BodyConv. cbn in BodyConv.
   assert (BodyConvSym := BodyDnTm).
@@ -222,19 +222,19 @@ Proof.
   - intros ?????? r.
     eapply LR_RredstableR. eapply LR_RredstableL.
     eapply irrelevance_eq. 3: unshelve (eapply (RBody _ wf0 _ wfρ a a')).
-    1-2: rasimpl; reflexivity.
+    1-2: ssimpl; reflexivity.
     eapply irrelevance; eassumption.
     + econstructor > [|constructor]. constructor.
     + cbn.
       assert (Cod [a .: rscomp ρ sid] = Cod ⟨ up_ren ρ ⟩ [a..]) as ->.
-      { rasimpl. reflexivity. }
+      { ssimpl. reflexivity. }
       apply convTmBeta.
       * ren > [eauto with boundary| |typeclasses eauto]. eapply LR_RToDecl in r. eauto with boundary typing.
       * eauto using LR_RToDecl with boundary.
     + econstructor > [|constructor]. constructor.
     + cbn.
       assert (Cod' [a' .: rscomp ρ sid] = Cod' ⟨ up_ren ρ ⟩ [a' ..]) as ->.
-      { rasimpl. reflexivity. }
+      { ssimpl. reflexivity. }
       apply convTmBeta.
       * wk > [eauto with boundary| |typeclasses eauto].
         apply wfCtxCons. wk; eauto with boundary; tc.
@@ -265,7 +265,7 @@ Proof.
   { eapply LRToDnTy. eapply (RCod (Γ ,, Dom # s) extwf S _ (tRel 0) (tRel 0)).
     apply ReflectVar0. reflexivity. }
   destruct CodDnTy as (? & CodDnTy).
-  rasimpl in CodDnTy.
+  ssimpl in CodDnTy.
   apply NTy.Correct in CodDnTy as CodConv. cbn in CodConv.
 
   apply NTy.Sym, NTy.Correct in CodDnTy as CodConvSym. cbn in CodConvSym.
@@ -294,7 +294,7 @@ Proof.
     apply IrrelRed; eauto.
     tmcstr.
     assert (Cod' = Cod'⟨up_ren ↑⟩[(tRel 0) ..]) as Heq.
-    { rasimpl. reflexivity. }
+    { ssimpl. reflexivity. }
     rewrite Heq at 2.
     tmcstr.
     change (tPi _ _ _) with (tPi s Dom' Cod')⟨↑⟩.
@@ -316,7 +316,7 @@ Proof.
   - econstructor > [reflexivity|constructor; constructor|].
     eapply convTmRefl. apply wfTmLam.
     assert (Cod' = Cod'⟨up_ren ↑⟩[(tRel 0) ..]) as H.
-    { rasimpl. reflexivity. }
+    { ssimpl. reflexivity. }
     rewrite H at 2. clear H.
     apply wfTmApp.
     + change (tPi ?s ?a⟨_⟩ ?b⟨_⟩) with (tPi $s $a $b)⟨↑⟩. ren.
@@ -327,9 +327,9 @@ Proof.
   - intros.
     eapply LR_RredstableR. eapply do_app.
     + econstructor > [eapply Deep.Beta|].
-      fold rename; rasimpl; eapply redsAppCong; wk; tea; eapply WfRedTm.red; tea.
+      fold rename; ssimpl; eapply redsAppCong; wk; tea; eapply WfRedTm.red; tea.
     + assert (Cod' [a' .: rscomp ρ sid] = Cod'⟨up_ren ρ⟩[a' ..]) as ->.
-      { rasimpl. reflexivity. }
+      { ssimpl. reflexivity. }
       apply convTmAppCong.
       * refl. sym. wk > [eassumption| assumption |typeclasses eauto].
       * refl. wk > [eassumption| |typeclasses eauto].
@@ -337,11 +337,11 @@ Proof.
       * trans > [sym|].
         cbn.
         assert (Dom'⟨↑⟩⟨up_ren ρ⟩ = Dom'⟨ρ⟩⟨↑⟩) as ->.
-        { rasimpl. reflexivity. }
+        { ssimpl. reflexivity. }
         assert (Cod'⟨up_ren ↑⟩⟨up_ren (up_ren ρ)⟩ = Cod'⟨up_ren ρ⟩⟨up_ren ↑⟩) as ->.
-        { rasimpl. reflexivity. }
+        { ssimpl. reflexivity. }
         assert (f'⟨↑⟩⟨up_ren ρ⟩ = f'⟨ρ⟩⟨↑⟩) as ->.
-        { rasimpl. reflexivity. }
+        { ssimpl. reflexivity. }
         sym; apply convTmEta > [|reflexivity].
         all: Control.enter (fun () => change (tPi _ _ _) with (tPi s Dom' Cod')⟨ρ⟩).
         all: wk > [|tea|tc].
@@ -378,7 +378,7 @@ Proof.
   eassert _ as CodConv.
   { eapply LRToDecl. eapply (RCod (Γ ,, Dom # s) extwf S _ (tRel 0) (tRel 0)).
     apply ReflectVar0. reflexivity.  }
-  rasimpl in CodConv.
+  ssimpl in CodConv.
 
   eapply (@Props.Substitution.chCtx ConvTy) in CodConv as CodConvSym
   > [|eapply Props.convctx_conv1; eassumption].
@@ -388,7 +388,7 @@ Proof.
   { eapply Reify. unshelve (eapply (RBody (Γ ,, Dom # s) extwf S _ (tRel 0) (tRel 0))).
     apply ReflectVar0; reflexivity. }
   destruct BodyDnTm as (? & ? & BodyDnTm).
-  rasimpl in BodyDnTm.
+  ssimpl in BodyDnTm.
 
   apply NTm.Correct in BodyDnTm as BodyConv. cbn in BodyConv.
   assert (BodyConvSym := BodyDnTm).
@@ -409,8 +409,8 @@ Proof.
   eassert _ as K > [|exists (K a a' RArg)].
   - intros ?? r.
     eapply irrelevance_eq, (RCod _ wf rid _) in r.
-    rasimpl in r. assumption.
-    1-2: rasimpl; reflexivity.
+    ssimpl in r. assumption.
+    1-2: ssimpl; reflexivity.
   - eassert _ as RCod'.
     2: eassert (LR_R (PiRed RDom RCod') (tLam t) (tLam t')) as H.
     { intros * r. eapply (RCod _ wf0). eapply transportL. eassumption. }

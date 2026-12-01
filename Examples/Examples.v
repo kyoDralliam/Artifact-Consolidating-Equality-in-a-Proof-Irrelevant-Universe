@@ -12,6 +12,13 @@ Scheme Rewriting for seq.
 Definition transp {A} {x} P h {y} p : P y :=
   seq_rect A x (fun y e => P y) h y p.
 
+
+Definition ap {A C} (f : A -> C) {x y : A}
+  (e : x = y) : f x = f y.
+Proof.
+  now destruct e.
+Qed.
+
 Definition ap2 {A B C} (f : A -> B -> C) {x y : A} {x' y' : B}
   (e : x = y) (e': x' = y') : f x x' = f y y'.
 Proof.
@@ -120,28 +127,26 @@ Defined.
 From Stdlib Require Import List.
 Import ListNotations IfNotations.
 
-Definition head_Type {A} (l : list A) : Type :=
-  if l is [] then unit else A.
 
-Definition head (l:list nat) : head_Type l :=
-match l with
-| [] => tt
-| n :: l0 => n
-end.
 
+Definition get_ty {A} (t : option A) : Type :=
+  match t with Some _ => A | None => unit end.
+
+Definition get {A} (t : option A) : get_ty t :=
+  match t with Some a => a | None => tt end.
 
 
 Module OnMotive.
 
-  Parameter a b : nat.
+  Parameter x : nat.
 
-  Definition head_transp (l l': list nat) (e:l=l') : head_Type l'
-    := transp head_Type (head l) e.
+  Definition get_transp (t t': option nat) (e:t=t') : get_ty t'
+    := transp get_ty (get t) e.
 
-  Parameter P : (forall x y (e: a = x) (e' : b = y), head_Type [a;b]) -> Prop.
+  Parameter P : (forall y (e : x = y), get_ty (Some x)) -> Prop.
 
-  Goal P (fun x y e e' => head_transp [a;b] [x;y] (ap2 (fun x y => [x;y]) e e')) ->
-       P (fun _ _ _ _ => a).
+  Goal P (fun y (e : x = y) => get_transp (Some x) (Some y) (ap Some e)) ->
+       P (fun _ _ => x).
   Proof.
     intros. assumption.  (* works thanks to transp-motive*) Qed.
 
@@ -257,11 +262,6 @@ Require Import Ltac.
 From Stdlib Require Import List Nat PeanoNat.
 Import ListNotations.
 
-Lemma ap A B (f: A -> B) x y (e : x = y) : f x = f y.
-Proof.
-destruct e. apply srefl.
-Qed.
-
 Lemma add_0_r : forall n, n + 0 = n.
 Proof.
   induction n; try reflexivity. cbn. eapply ap; assumption.
@@ -329,10 +329,21 @@ Definition cast A B (e : A = B) (x : A) : B :=
 
 Check (fun A a => srefl _ :> cast A A (srefl _) a = a).
 
-(* J can be defined out of transp + J restricted to SProp *)
+
+(* J can be defined out of transp *)
+Definition J' A a (P : forall b, a = b -> Type) (h : P a (srefl a)) (b : A) (e : a = b) : P b e :=
+  transp (fun b0 : A => forall e0 : a = b0, P b0 e0) (fun _ : a = a => h) e e.
+
+(* the above encoding preserves transpIrr but not transpMotive *)
+Check (fun A (a : A) (e :  a = a) => srefl _ :> J' A a (fun b e => nat) 0 a e = 0).
+Fail Check (fun A (a b : A) (e :  a = b) => srefl _ :> J' A a (fun b e => nat) 0 b e = 0).
+
+
+(* J can also be defined out of transp + Sigmas + J restricted to SProp *)
 Definition J A a (P : forall b, a = b -> Type) (h : P a (srefl a)) (b : A) (e : a = b) : P b e :=
   transp (x:=mkSub a (srefl a)) (fun p => P (wit p) (pf p)) h (JtoProp A a (fun b e => mkSub a (srefl a) = mkSub b e) (srefl _) b e).
 
+(* this encoding preserves transpMotive, and hence also transpIrr *)
 Check (fun A (a b : A) (e :  a = b) => srefl _ :> J A a (fun b e => nat) 0 b e = 0).
 
 (*  transp can be defined out of J *)

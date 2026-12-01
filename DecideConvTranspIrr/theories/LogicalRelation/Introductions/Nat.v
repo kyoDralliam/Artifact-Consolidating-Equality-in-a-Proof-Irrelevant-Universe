@@ -54,7 +54,7 @@ Lemma NatElimRed {s}
       Γ ⊩⟨ Large ⟩ tNatElim s P hz hs t ≡ tNatElim s P' hz' hs' t' ⦂ _ ≡ _ # sP ⫽ R.
 Proof.
   (eassert _ as K > [|exists (K t t' Rn)]).
-  intros ?? Rn'; eapply (RP _ wf rid _) in Rn'; rasimpl in Rn'; assumption.
+  intros ?? Rn'; eapply (RP _ wf rid _) in Rn'; ssimpl in Rn'; assumption.
   remember (NatRed s wf) as U eqn: HeqU. clear HeqU.
 
   assert (UU := LR_easy_invert U). destruct UU as (lred & rred & eq).
@@ -68,7 +68,7 @@ Proof.
     unshelve (eapply (RP _ extwf S _ (tRel 0) (tRel 0))).
     apply ReflectVar0; reflexivity. }
   destruct PDnTy as (? & PDnTy).
-  rasimpl in PDnTy.
+  ssimpl in PDnTy.
   apply NTy.Correct in PDnTy as Pconv.
   cbn in Pconv.
 
@@ -83,7 +83,7 @@ Proof.
   eassert _ as hzDnTm.
   { eapply Reify. eapply Rz. }
   destruct hzDnTm as (? & ? & hzDnTm).
-  rasimpl in hzDnTm.
+  ssimpl in hzDnTm.
   apply NTm.Correct in hzDnTm as hzconv.
   cbn in hzconv.
 
@@ -97,9 +97,9 @@ Proof.
       (tRel 1) (tRel 1) _ (tRel 0) (tRel 0))).
     - eassumption.
     - apply ReflectVar1. reflexivity.
-    - apply ReflectVar0. now rasimpl.  }
+    - apply ReflectVar0. now ssimpl.  }
   destruct hsDnTm as (? & ? & hsDnTm).
-  rasimpl in hsDnTm. cbn in hsDnTm.
+  ssimpl in hsDnTm. cbn in hsDnTm.
   apply NTm.Correct in hsDnTm as hsconv. cbn in hsconv.
 
   assert (hsconvsym := hsDnTm).
@@ -107,8 +107,8 @@ Proof.
   apply NTm.Correct in hsconvsym. cbn in hsconvsym.
   eapply (@Props.Substitution.chCtx ConvTm) in hsconvsym > [|constructor > [|eassumption]; apply Props.convctx_refl; assumption].
 
-  assert (hPz := RP _ wf rid _ _ _ (ZeroRed _ wf)). rasimpl in hPz.
-  assert (hPs := RP _ extwf ↑ _ _ _ (SuccRed extwf (ReflectVar0 _ eq_refl))). rasimpl in hPs.
+  assert (hPz := RP _ wf rid _ _ _ (ZeroRed _ wf)). ssimpl in hPz.
+  assert (hPs := RP _ extwf ↑ _ _ _ (SuccRed extwf (ReflectVar0 _ eq_refl))). ssimpl in hPs.
 
 
   set (Rn' := Rn).
@@ -122,7 +122,7 @@ Proof.
     unshelve (eapply transportL,transportR; eapply Rz).
     1: Control.shelve ().
     eassert _ as r. { eapply (RP _ wf rid _ _ _ mixedred). }
-    rasimpl in r. rasimpl. eassumption.
+    ssimpl in r. ssimpl. eassumption.
     + eapply redsStepEnd > [eapply redsNatElimCong, WfRedTm.red; tea|constructor].
     + trans > [eapply convTmNatElimCong|].
       * assumption.
@@ -133,18 +133,18 @@ Proof.
       * eapply (convTmConv (A := P [tZero ..])) > [eapply convTmNatElimZero|].
         1-4: eauto with boundary.
         eapply (RP _ wf rid _) in mixedred.
-        rasimpl in mixedred. eapply LRToDecl. eapply transitivity > [|apply symmetry]. eassumption. eapply K. eassumption.
+        ssimpl in mixedred. eapply LRToDecl. eapply transitivity > [|apply symmetry]. eassumption. eapply K. eassumption.
     + eapply redsStepEnd > [eapply redsNatElimCong, WfRedTm.red; tea|constructor].
     + trans > [eapply convTmNatElimCong|].
       * assumption.
       * boundary.
       * refl. eassumption.
       * refl. eassumption.
-      * refl. rasimpl. eassumption.
+      * refl. ssimpl. eassumption.
       * eapply (convTmConv (A := P' [tZero ..])) > [eapply convTmNatElimZero|].
         1-4: eauto with boundary.
         eapply (RP _ wf rid _) in mixedred.
-        rasimpl in mixedred. eapply LRToDecl. eapply transitivity > [|eassumption].
+        ssimpl in mixedred. eapply LRToDecl. eapply transitivity > [|eassumption].
         eapply symmetry, K, irrelevance. apply (ZeroRed s wf).
   - assert (LR_R (NatRed s wf) (tSucc t') u) as mixedred.
     { lr_easy_invert '(NatRed s wf).
@@ -156,12 +156,12 @@ Proof.
     unshelve (eapply transportL,transportR; eapply (Rs _ wf rid _ t' u' _ (tNatElim s P hz hs t') (tNatElim s P' hz' hs' u'))).
     1: Control.shelve ().
     + eassert _ as r. { eapply (RP _ wf rid _ _ _ mixedred). }
-      rasimpl in r. rasimpl. eassumption.
+      ssimpl in r. ssimpl. eassumption.
     + lr_easy_invert '(NatRed s wf).
       eassumption.
-    + eapply irrelevance_eq > [..|eassumption]; rasimpl; reflexivity.
+    + eapply irrelevance_eq > [..|eassumption]; ssimpl; reflexivity.
     + eapply redsStepEnd > [eapply redsNatElimCong, WfRedTm.red; tea|constructor].
-    + rasimpl.
+    + ssimpl.
       change _ with (LR_R (LR_Nat Large lred rred) t' u') in Rn.
       trans > [eapply convTmNatElimCong|].
       * assumption.
@@ -173,9 +173,9 @@ Proof.
         2:{ assert (Rn'' := Rn). apply LR_RToDecl in Rn''. boundary. }
         1-4: eauto with boundary.
         eapply (RP _ wf rid _) in mixedred.
-        rasimpl in mixedred. eapply LRToDecl. eapply transitivity > [|apply symmetry]. eassumption. eapply K. eassumption.
+        ssimpl in mixedred. eapply LRToDecl. eapply transitivity > [|apply symmetry]. eassumption. eapply K. eassumption.
     + eapply redsStepEnd > [eapply redsNatElimCong, WfRedTm.red; tea|constructor].
-    + rasimpl.
+    + ssimpl.
       change _ with (LR_R (LR_Nat Large lred rred) t' u') in Rn.
       eapply convTmTrans > [eapply convTmNatElimCong|].
       * assumption.
@@ -189,7 +189,7 @@ Proof.
           eapply convTmSym, NTm.Correct, hu. }
         1-4: eauto with boundary.
         eapply (RP _ wf rid _) in mixedred.
-        rasimpl in mixedred. eapply LRToDecl. eapply transitivity > [|eassumption].
+        ssimpl in mixedred. eapply LRToDecl. eapply transitivity > [|eassumption].
         eapply symmetry, K, irrelevance, (SuccRed wf), irrelevance. eassumption.
   - assert (LR_R (NatRed s wf) tne u) as mixedred.
     { lr_easy_invert '(NatRed s wf).
@@ -243,7 +243,7 @@ Proof.
     unshelve (eapply (RP (Γ ,, tNat # s) extwf S _ (tRel 0) (tRel 0))).
     apply ReflectVar0; reflexivity.  }
   destruct PDnTy as (? & PDnTy).
-  rasimpl in PDnTy.
+  ssimpl in PDnTy.
   apply NTy.Correct in PDnTy as Pconv. cbn in Pconv.
 
   assert (Pconvsym := Pconv).
@@ -258,7 +258,7 @@ Proof.
   eassert _ as hzDnTm.
   { eapply Reify. eapply Rz. }
   destruct hzDnTm as (? & ? & hzDnTm).
-  rasimpl in hzDnTm.
+  ssimpl in hzDnTm.
   apply NTm.Correct in hzDnTm as hzconv. cbn in hzconv.
 
   assert (hzconvsym := hzDnTm).
@@ -271,9 +271,9 @@ Proof.
       (tRel 1) (tRel 1) _ (tRel 0) (tRel 0))).
     - assumption.
     - eapply ReflectVar1; reflexivity.
-    - apply ReflectVar0. now rasimpl.  }
+    - apply ReflectVar0. now ssimpl.  }
   destruct hsDnTm as (? &? & hsDnTm).
-  rasimpl in hsDnTm. cbn in hsDnTm.
+  ssimpl in hsDnTm. cbn in hsDnTm.
   apply NTm.Correct in hsDnTm as hsconv. cbn in hsconv.
 
   assert (hsconvsym := hsDnTm).
@@ -283,7 +283,7 @@ Proof.
 
   assert (Rn := ZeroRed s wf).
   (eassert _ as K > [|exists K]).
-  - apply (RP _ wf rid _) in Rn. rasimpl in Rn. assumption.
+  - apply (RP _ wf rid _) in Rn. ssimpl in Rn. assumption.
   - eapply LR_RantiredstableR.
     + eapply irrelevance. eapply (NatElimRed wf ae RP Rz Rs Rn).
     + econstructor > [|constructor]. constructor.
@@ -313,7 +313,7 @@ Proof.
     unshelve (eapply (RP (Γ ,, tNat # s) extwf S _ (tRel 0) (tRel 0))).
     apply ReflectVar0; reflexivity.  }
   destruct PDnTy as (? & PDnTy).
-  rasimpl in PDnTy.
+  ssimpl in PDnTy.
   apply NTy.Correct in PDnTy as Pconv. cbn in Pconv.
 
   assert (Pconvsym := Pconv).
@@ -328,7 +328,7 @@ Proof.
   eassert _ as hzDnTm.
   { eapply Reify. eapply Rz. }
   destruct hzDnTm as (? & ? & hzDnTm).
-  rasimpl in hzDnTm.
+  ssimpl in hzDnTm.
   apply NTm.Correct in hzDnTm as hzconv. cbn in hzconv.
 
   assert (hzconvsym := hzDnTm).
@@ -341,9 +341,9 @@ Proof.
       (tRel 1) (tRel 1) _ (tRel 0) (tRel 0))).
     - assumption.
     - eapply ReflectVar1; reflexivity.
-    - apply ReflectVar0. now rasimpl.  }
+    - apply ReflectVar0. now ssimpl.  }
   destruct hsDnTm as (? &? & hsDnTm).
-  rasimpl in hsDnTm. cbn in hsDnTm.
+  ssimpl in hsDnTm. cbn in hsDnTm.
   apply NTm.Correct in hsDnTm as hsconv. cbn in hsconv.
 
   assert (hsconvsym := hsDnTm).
@@ -353,7 +353,7 @@ Proof.
 
   assert (Rn' := SuccRed wf Rn).
   (eassert _ as K > [|exists K]).
-  - apply (RP _ wf rid _) in Rn'. rasimpl in Rn'.
+  - apply (RP _ wf rid _) in Rn'. ssimpl in Rn'.
     assumption.
   - eapply LR_RantiredstableR.
     + eapply irrelevance. eapply (NatElimRed wf ae RP Rz Rs Rn').

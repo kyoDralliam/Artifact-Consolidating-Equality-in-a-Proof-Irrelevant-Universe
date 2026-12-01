@@ -13,8 +13,8 @@ Proof.
       all: reflexivity.
     + eapply Reflect.
       split; econstructor; tea.
-      all: cbn; rasimpl; specialize (IHR _ wf _ wfρ).
-      all: specialize (HeadRel _ _ _ _ IHR); rasimpl in HeadRel.
+      all: cbn; ssimpl; specialize (IHR _ wf _ wfρ).
+      all: specialize (HeadRel _ _ _ _ IHR); ssimpl in HeadRel.
       all: eapply LRToDecl; eassumption.
 Qed.
 
@@ -40,7 +40,7 @@ Proof.
     constructor > [assumption|].
     specialize (HeadRel _ IHRΓ _ _ (IdRed' _ IHRΓ)).
     apply LRToDecl in HeadRel.
-    rasimpl in HeadRel.
+    ssimpl in HeadRel.
     eapply (@Props.boundaries ConvTy).
     eassumption.
 Qed.
@@ -60,5 +60,5 @@ Proof.
     + eapply IHR; eassumption.
     + assert (r := (weakening _ wf wfρ).(snd) _ _ HeadRel0).
       eapply irrelevance_eq in r. eassumption.
-      all: rasimpl; reflexivity.
+      all: ssimpl; reflexivity.
 Qed.

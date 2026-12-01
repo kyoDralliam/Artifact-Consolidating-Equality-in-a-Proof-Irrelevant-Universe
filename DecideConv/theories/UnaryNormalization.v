@@ -505,7 +505,7 @@ Qed.
 Lemma wkConvertPiReducesTo :
   `{(ConvertPiReducesTo sDom s Dom1 Cod1 Dom2 Cod2 x) ⟨ ρ ⟩ =
     ConvertPiReducesTo sDom s Dom1⟨ρ⟩ Cod1⟨up_ren ρ⟩ Dom2⟨ρ⟩ Cod2⟨up_ren ρ⟩ x⟨ρ⟩ }.
-Proof. intros; unfold ConvertPiReducesTo; now rasimpl. Qed.
+Proof. intros; unfold ConvertPiReducesTo; now ssimpl. Qed.
 
 Lemma Wk `(H : j⇓) `(wf : decl (⊢ Δ)) `(wfρ : Δ ⊢wk ρ ⦂ ctx_of_deep j) : match j with
 | redos Γ A A' => Δ ⊢ A⟨ρ⟩ ↝ A'⟨ρ⟩
@@ -524,10 +524,10 @@ Proof.
   induction H in Δ, wf, ρ, wfρ |- *.
   all: try (econstructor; try (wk; tea; tc); subst; eauto; fail).
   - lazy_match! goal with [|- _ ⊢ _ ↝ ?t] => eenough ($t = _) as -> end.
-    apply Beta. fold rename. rasimpl. reflexivity.
+    apply Beta. fold rename. ssimpl. reflexivity.
   - lazy_match! goal with [|- _ ⊢ _ ↝ ?t] => eenough ($t = _) as -> end.
-    apply NatElimSucc. fold rename. rasimpl. reflexivity.
-  - cbn; econstructor; eauto; subst; eauto; now rasimpl.
+    apply NatElimSucc. fold rename. ssimpl. reflexivity.
+  - cbn; econstructor; eauto; subst; eauto; now ssimpl.
   - cbn -[ConvertPiReducesTo].
     rewrite wkConvertPiReducesTo.
     econstructor; eauto.
@@ -545,9 +545,9 @@ Proof.
   - specialize (IHdeep1 Δ wf ρ wfρ). apply Correct in IHdeep1 as correct. cbn in correct.
     assert (decl (⊢ Δ ,, Dom⟨ρ⟩ # sD)) as wfext. { eauto using wfCtxCons with boundary. }
     specialize (IHdeep2 _ wfext (up_ren ρ) _).
-    unshelve (especialize (IHdeep3 (Δ ,, Dom⟨ρ⟩ # sD) wfext (up_ren ρ) _)). rasimpl in IHdeep3.
+    unshelve (especialize (IHdeep3 (Δ ,, Dom⟨ρ⟩ # sD) wfext (up_ren ρ) _)). ssimpl in IHdeep3.
     cbn.
-    econstructor > [eassumption .. | | now rasimpl].
+    econstructor > [eassumption .. | | now ssimpl].
     all: wk with (A := tPi _ _ _); tea; tc.
   - econstructor > [..| destruct A; exact posTyb0]; eauto.
   - econstructor. eapply in_ctx_wk; eassumption. wk; tea; tc.
@@ -556,7 +556,7 @@ Proof.
     specialize (IHdeep2 _ wfext (up_ren ρ) _).
     cbn. econstructor; eauto.
     eapply (eq_rect _ (fun x => decl (_ ⊢ _ ≡ x # _))) > [wk; tea; tc|].
-    now rasimpl.
+    now ssimpl.
   - specialize (IHdeep1 _ wf ρ _).
     assert (decl (⊢ Δ ,, tNat # s)) as wfext. { eauto with typing boundary. }
     specialize (IHdeep2 _ wfext (up_ren ρ) _).
@@ -564,27 +564,27 @@ Proof.
     assert (decl (⊢ Δ ,, tNat # s ,, P⟨up_ren ρ⟩ # sP)) as wfextext.
     { apply Correct in IHdeep2. cbn in IHdeep2. eauto with typing boundary. }
     specialize (IHdeep4 _ wfextext (up_ren (up_ren ρ)) _).
-    rasimpl in IHdeep3.
-    rasimpl in IHdeep4.
-    cbn. constructor > [try rasimpl; tea ..|].
+    ssimpl in IHdeep3.
+    ssimpl in IHdeep4.
+    cbn. constructor > [try ssimpl; tea ..|].
     eapply (eq_rect _ (fun x => decl (_ ⊢ _ ≡ x # _))) > [wk; tea; tc|].
-    now rasimpl.
+    now ssimpl.
   - assert ⟦⊢ Δ ,, tEmpty # s⟧ by eauto with typing boundary.
    cbn; econstructor; intros; eauto with typing boundary.
     + forward H 1; tea; destruct H; subst; split; eauto.
       change tEmpty with tEmpty⟨ρ⟩; wk; tea; tc.
     + applyFromCtx; eauto with typeclass_instances.
-    + rasimpl. wk with (ρ:=ρ) in decl0 > [rasimpl in decl0; tea| | tc]; tea.
+    + ssimpl. wk with (ρ:=ρ) in decl0 > [ssimpl in decl0; tea| | tc]; tea.
   - eapply CastNe; fold rename; eauto using wk_tm_inj.
     ren; boundary.
   - assert ⟦⊢ Δ ,, A⟨ρ⟩ # s⟧ as wfext by eauto using wfCtxCons with boundary.
     cbn; econstructor.
     1-8: eauto with typing typeclass_instances.
-    + specialize (IHdeep4 _ wf ρ _); rasimpl in IHdeep4; rasimpl; tea.
-    + specialize (IHdeep7 _ wf ρ _); rasimpl in IHdeep7; rasimpl; tea.
-    + specialize (IHdeep8 _ wf ρ _); rasimpl in IHdeep8; rasimpl; tea.
+    + specialize (IHdeep4 _ wf ρ _); ssimpl in IHdeep4; ssimpl; tea.
+    + specialize (IHdeep7 _ wf ρ _); ssimpl in IHdeep7; ssimpl; tea.
+    + specialize (IHdeep8 _ wf ρ _); ssimpl in IHdeep8; ssimpl; tea.
     + eauto using wk_tm_inj.
-    + wk with (ρ:=ρ) in decl0 > [..| tc]; tea ; rasimpl in decl0; now rasimpl.
+    + wk with (ρ:=ρ) in decl0 > [..| tc]; tea ; ssimpl in decl0; now ssimpl.
   - eapply ConvertNe; fold rename.
     exact (IHdeep1 Δ wf ρ wfρ).
     exact (IHdeep2 Δ wf ρ wfρ).
@@ -597,8 +597,8 @@ Proof.
     exact (IHdeep2 Δ wf ρ wfρ).
     eauto using wk_tm_inj.
   - cbn; econstructor.
-    + specialize (IHdeep1 _ wf ρ _); rasimpl in IHdeep1; rasimpl; tea.
-    + specialize (IHdeep2 _ wf ρ _); rasimpl in IHdeep2; rasimpl; tea.
+    + specialize (IHdeep1 _ wf ρ _); ssimpl in IHdeep1; ssimpl; tea.
+    + specialize (IHdeep2 _ wf ρ _); ssimpl in IHdeep2; ssimpl; tea.
     + eauto using wk_tm_inj.
   - econstructor; fold rename; eauto.
     intros eq; eapply wk_tm_inj in eq; eauto.
@@ -1042,7 +1042,7 @@ end.
 Proof.
   induction h; try (exact tt).
   - intros * h'. dependent destruction h'.
-    trans > [boundary|trans > [|sym;boundary]].
+    trans > [boundary|trans > [|sym;boundary] ].
     eauto.
   - intros * h'. dependent destruction h'.
     2:{ exfalso; eauto. }

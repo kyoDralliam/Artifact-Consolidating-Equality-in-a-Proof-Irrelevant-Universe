@@ -33,24 +33,24 @@ Proof.
     { apply WfRedTyPrc.correct in lred. eauto with boundary. }
     eassert _ as DomConv.
     { eapply (DomRed Γ ctxwf rid _). }
-    rasimpl in DomConv.
+    ssimpl in DomConv.
     assert (decl (⊢ Γ ,, Dom # sD)) as extwf.
     { eauto using LRToDecl with boundary typing. }
     assert (LR_R (DomRed _ extwf rshift _) (tRel 0) (tRel 0)) as varrel.
     { apply ReflectVar0; reflexivity. }
     eassert _ as CodConv.
     { eapply (CodRed _ _ _ _ _ _ varrel). }
-    rasimpl in CodConv.
+    ssimpl in CodConv.
     assert (decl (Γ ⊢ tPi sD Dom Cod ≡ tPi sD Dom' Cod' # s)) as piwf.
     { apply convTyPi; eapply LRToDecl; eassumption. }
     eassert _ as DomConv'.
     { eapply (DomRed0 Γ ctxwf rid _). }
-    rasimpl in DomConv'.
+    ssimpl in DomConv'.
     assert (LR_R (DomRed0 _ extwf S _) (tRel 0) (tRel 0)) as varrel'.
     { apply ReflectVar0; reflexivity. }
     eassert _ as CodConv'.
     { eapply (CodRed0 _ _ _ _ _ _ varrel'). }
-    rasimpl in CodConv'.
+    ssimpl in CodConv'.
     assert (decl (Γ ⊢ tPi sD Dom Cod ≡ tPi sD Dom'0 Cod'0 # s)) as piwf'.
     { apply convTyPi; eapply LRToDecl; eassumption. }
     sym in piwf.
@@ -67,16 +67,16 @@ Proof.
       assert (decl (⊢ Δ ,, Dom'⟨ρ⟩ # sD)).
       { apply wfCtxCons. eauto using LRToDecl with boundary. }
       assert (LR_R (DomRed (Δ ,, Dom'⟨ρ⟩ # sD) ltac2:(eassumption) (S >>r ρ) _) (tRel 0) (tRel 0)) as varrel''.
-      { apply symmetry; apply ReflectVar0; now rasimpl. }
+      { apply symmetry; apply ReflectVar0; now ssimpl. }
       assert (LR_R (DomRed0 (Δ ,, Dom'⟨ρ⟩ # sD) ltac2:(eassumption) (S >>r ρ) _) (tRel 0) (tRel 0)) as varrel'''.
       { eapply Reflect. split; econstructor > [solve_inctx()|].
-        all: eapply LRToDecl; rasimpl; eapply (DomRed _ H _ _). }
+        all: eapply LRToDecl; ssimpl; eapply (DomRed _ H _ _). }
       apply CodRed, LRToDnTy in varrel'' as (? & CodRed').
       apply CodRed0, LRToDnTy in varrel''' as (? & CodRed'').
       eapply Reify in raa'; destruct raa' as (?&?&?).
       eapply Reify in raa''; destruct raa'' as (?&?&?).
       econstructor> [constructor |..].
-      * rasimpl in CodRed'. rasimpl in CodRed''.
+      * ssimpl in CodRed'. ssimpl in CodRed''.
         eapply NTy.HetTrans; tea; sym; tea.
       * eapply NTm.HetTrans > [sym|]; tea.
     + intros.
@@ -89,15 +89,15 @@ Proof.
       { apply wfCtxCons. eauto using LRToDecl with boundary. }
       assert (LR_R (DomRed (Δ ,, Dom'0⟨ρ⟩ # sD) ltac2:(eassumption) (S >>r ρ) _) (tRel 0) (tRel 0)) as varrel''.
       { eapply Reflect. split; econstructor > [solve_inctx ()|].
-        all: eapply LRToDecl; rasimpl; eapply (DomRed0 _ H _ _). }
+        all: eapply LRToDecl; ssimpl; eapply (DomRed0 _ H _ _). }
       assert (LR_R (DomRed0 (Δ ,, Dom'0⟨ρ⟩ # sD) ltac2:(eassumption) (S >>r ρ) _) (tRel 0) (tRel 0)) as varrel'''.
-      { apply symmetry; apply ReflectVar0; now rasimpl. }
+      { apply symmetry; apply ReflectVar0; now ssimpl. }
       apply CodRed, LRToDnTy in varrel'' as (?&CodRed').
       apply CodRed0, LRToDnTy in varrel''' as (?&CodRed'').
       eapply Reify in raa'; destruct raa' as (?&?&?).
       eapply Reify in raa''; destruct raa'' as (?&?&?).
       econstructor > [constructor |..].
-      * rasimpl in CodRed'. rasimpl in CodRed''.
+      * ssimpl in CodRed'. ssimpl in CodRed''.
         eapply NTy.HetTrans; tea; sym; tea.
       * eapply NTm.HetTrans > [sym|]; tea.
   - split; intros H%LR_Ne_R;

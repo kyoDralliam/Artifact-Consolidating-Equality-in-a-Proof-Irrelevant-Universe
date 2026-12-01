@@ -382,32 +382,6 @@ Qed.
 
 
 
-(* there are different ways to prove the basic properties of the LR
-    TODO finish writing this
-   1) Prove all the properties together, using Angiuli's 'power move' as described in
-        page 26 of the technical report for "Implementing a modal dependent type theory"
-        (...)
-
-   2) transpason Hu's Mctt : Changing the def of the logical relation, so that the fact that
-        ϵS is a PER is built in
-   3) MLTT à la Coq & transpason Hu's MINT:
-        Prove first weaker statements and prove the real statements after.
-        For instance, weakened symmetry then becomes
-          ⊩< l > A ≡ B ↓ R -> exists R', ⊩< l > B ≡ A ↓ R' /\ forall t u, R t u -> R' u t
-        However, when placing the logical relation in Prop, this seems
-        to require eliminating from Prop to Type.
-        Indeed, in the case of Pi, the ih of the codomain T gives
-          forall s1 s2 (ϵs : ϵS s1 s2), exists ϵT', ...
-        But we would need some form of choice to extract
-          ϵT' : forall s1 s2 (ϵs : ϵS s1 s2), TmRel
-        Thankfully, in McTT a way to sidestep the need of choice is given
-        (altough they do not use it specifically for deriving the basic properties,
-        as already mentioned). This is given by the following eT construction,
-        along with the lemma ϵT_iff_eT stating that eT corresponds to the right
-        relation ϵT, whenever we have enough information to obtain ϵT.
-   *)
-
-
 Definition eT j T1 T2 :=
     fun s1 s2 a1 a2 => forall R, ⊩< j > T1 <[ s1..] ≡ T2 <[ s2..] ↓ R -> R a1 a2.
 
@@ -423,25 +397,6 @@ Proof.
 Qed.
 
 Opaque eT.
-
-(* TODO: maybe factorize the construction of eT through the following choice principle,
-    to enhance explainability of the construction? *)
-Lemma choice A B R :
-    (forall x : A, exists P : B x -> Prop, R x P) ->
-    (forall x P Q, R x P -> R x Q -> forall b, P b -> Q b) ->
-    (forall x P Q, (forall b, P b -> Q b ) ->
-        R x P -> R x Q) ->
-    @sig (forall x, B x -> Prop) (fun P => forall x, R x (P x)).
-Proof.
-    intros.
-    unshelve econstructor.
-    exact (fun a b => forall P, R a P -> P b).
-    intros. destruct (H x).
-    eapply H1. 2:exact H2.
-    intros.
-    eapply H0. exact H2. all:eauto.
-Qed.
-
 
 Lemma split_iff (R R': TmRel) : R <~> R' -> (forall t u, R t u -> R' t u) /\ (forall t u, R' t u -> R t u).
 Proof.

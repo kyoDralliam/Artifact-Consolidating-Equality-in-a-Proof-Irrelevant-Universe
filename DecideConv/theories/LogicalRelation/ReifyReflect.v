@@ -253,12 +253,12 @@ Proof.
       2: trans > [eapply NTyPrc.Correct; tea|].
       all: eapply WfRedTyPrc.correct; tea.
   - ltac1:(pose proof (X Γ wf rid) as [DomNf  DomNfIh reifyDom reflectDom]; try assumption).
-    rasimpl in DomNfIh.
+    ssimpl in DomNfIh.
     assert (decl (Γ ⊢ Dom ≡ Dom' # sD)) as DomDom' by boundary.
     assert (decl (⊢ Γ ,, Dom # sD)) as extctxwf by (eauto with typing boundary).
     assert (varred := preReflectVar0 (X _ extctxwf rshift _) eq_refl).
     ltac1:(pose proof (X0 _ extctxwf rshift _ (tRel 0) (tRel 0) varred) as [CodNf CodNfIh reifyCod reflectCod]).
-    rasimpl in CodNfIh.
+    ssimpl in CodNfIh.
     assert (decl (Γ ,, Dom # sD ⊢ Cod ≡ Cod' # s)) as CodWf by boundary.
     assert (decl (Γ ⊢ tPi sD Dom Cod ≡ tPi sD Dom' Cod' # s)) as Piwf by (now tmcstr).
     exists (tPi sD DomNf CodNf).
@@ -267,7 +267,7 @@ Proof.
       specialize (do_app _ extctxwf ↑ _ _ _ varred).
       apply reifyCod in do_app.
       destruct do_app as (appnf & do_app).
-      rasimpl in do_app; destruct do_app.
+      ssimpl in do_app; destruct do_app.
       eapply NTyPrc.ToBig in DomNfIh; destruct DomNfIh.
       eapply NTyPrc.ToBig in CodNfIh; destruct CodNfIh.
       eexists; split; econstructor.
@@ -292,17 +292,17 @@ Proof.
       assert (decl (⊢ Δ ,, Dom⟨ρ⟩ # sD)) as extwf'.
       { tmcstr. eapply Props.Boundaries.ConvTy_WfTy_l.
         ren > [eassumption| ..] > [assumption|typeclasses eauto]. }
-      assert (varred' := preReflectVar0 (X _ extwf' (↑ >>r ρ) _) ltac2:(now rasimpl)).
+      assert (varred' := preReflectVar0 (X _ extwf' (↑ >>r ρ) _) ltac2:(now ssimpl)).
       ltac1:(pose proof (X0 _ extwf' (↑ >>r ρ) _ (tRel 0) (tRel 0) varred') as [? CodNfIh' _ _]).
       eapply X0.
       eapply AppNe.
-      * rasimpl in CodNfIh'; eapply NTyPrc.ToBig; tea.
+      * ssimpl in CodNfIh'; eapply NTyPrc.ToBig; tea.
       * wk with (ρ := ρ) in Hne; tea.
       * unshelve (eapply reifyDom'); tea.
-      * rasimpl; tmcstr; dispatch⟦@derivation_subst⟧.
+      * ssimpl; tmcstr; dispatch⟦@derivation_subst⟧.
         1:boundary.
         eapply wf_subst_cons > [eapply wf_subst_ren; tea; tc|].
-        rasimpl; pose (NTm.Correct (snd (reifyDom' _ _ raa'))) ; boundary.
+        ssimpl; pose (NTm.Correct (snd (reifyDom' _ _ raa'))) ; boundary.
   - exists neu.
     + eapply NTyPrc.Ne; tea.
     + intros ?? H%LR_Ne_R.
@@ -417,7 +417,7 @@ Proof.
   assert (h' : ⟦⊢ Γ ,, A1 # s1 ,, A0 # s0⟧) by boundary.
   inversion h' ; subst; inversion H1; subst.
   eapply Reflect; split; econstructor; eauto with typeclass_instances.
-  all: rasimpl; ren; eauto using convTyRefl with typeclass_instances.
+  all: ssimpl; ren; eauto using convTyRefl with typeclass_instances.
 Qed.
 
 Corollary ReflectVar2 `(r : Γ ,, A2 # s2 ,, A1 # s1 ,, A0 # s0 ⊩⟨ l ⟩ A ≡ B # s2) `(A = A2⟨↑ >>r ↑ >>r ↑⟩)
@@ -427,7 +427,7 @@ Proof.
   assert (h' : ⟦⊢ Γ ,, A2 # s2 ,, A1 # s1 ,, A0 # s0⟧) by boundary.
   inversion h' ; subst; inversion H1; subst; inversion H2; subst.
   eapply Reflect; split; econstructor; eauto with typeclass_instances.
-  all: rasimpl; ren; eauto using convTyRefl with typeclass_instances.
+  all: ssimpl; ren; eauto using convTyRefl with typeclass_instances.
 Qed.
 
 
@@ -449,16 +449,16 @@ Proof.
 
   eassert _ as R2.
   { eapply (CodRed _ extwf (↑ >>r ρ) _ (tRel 0) (tRel 0)).
-    apply ReflectVar0; now rasimpl.  }
+    apply ReflectVar0; now ssimpl.  }
   split > [assumption|].
-  rasimpl in R2.
+  ssimpl in R2.
   assumption.
 Qed.
 
 Lemma instantiate_poly_id `(wf : ⟦⊢ Γ⟧) : ∑ (R1 : LR l Γ sD Dom Dom'), LR l (Γ ,, Dom # sD) s Cod Cod'.
 Proof.
   assert (h := instantiate_poly wf (ρ:=rid) _); destruct h as [h1 h2].
-  rasimpl in h1; rasimpl in h2; now split.
+  ssimpl in h1; ssimpl in h2; now split.
 Qed.
 
 End InstantiatePoly.

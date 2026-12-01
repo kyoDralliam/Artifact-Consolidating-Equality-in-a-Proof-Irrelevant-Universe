@@ -44,8 +44,8 @@ Lemma in_ctx_ren
   : in_ctx Δ (ρ n) A⟨ρ⟩ s.
 Proof.
   induction inctx in Δ, ρ, wfρ |- *; dependent destruction wfρ.
-  - rasimpl. assumption.
-  - rasimpl. eapply (IHinctx _ (ρ >>r ↑) wfρ).
+  - ssimpl. assumption.
+  - ssimpl. eapply (IHinctx _ (ρ >>r ↑) wfρ).
 Qed.
 
 Lemma rcomp_wf
@@ -57,7 +57,7 @@ Proof.
   - constructor.
   - constructor.
     + apply (in_ctx_ren wfτ) in H.
-      now rasimpl in H.
+      now ssimpl in H.
     + eauto.
 Qed.
 
@@ -79,7 +79,7 @@ Proof.
     + rewrite <- plus_n_O. induction Δ.
       * constructor.
       * cbn. eassert (t⟨_⟩ = _) as ->. 2: econstructor; eauto.
-        now rasimpl.
+        now ssimpl.
     + change (Γ ,, t # s) with (Γ ,,, (ε ,, t # s)). rewrite app_assoc.
       eapply @wf_ren_pointwise > [|eauto].
       intros ?. rewrite length_app. cbn. rewrite plus_n_Sm.

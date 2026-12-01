@@ -22,7 +22,7 @@ Lemma EmptyElimRed s
   : ∑ (R : Γ ⊩⟨ Large ⟩ P[t ..] ≡ P'[t' ..] # sP), Γ ⊩⟨ Large ⟩ tEmptyElim s P t ≡ tEmptyElim s P' t' ⦂ P [t ..] ≡ P' [t' ..] # sP ⫽ R.
 Proof.
   (eassert _ as K > [|exists (K t t' Rn)]).
-  intros ?? Rn'; eapply (RP _ wf rid _) in Rn'; rasimpl in Rn'. assumption.
+  intros ?? Rn'; eapply (RP _ wf rid _) in Rn'; ssimpl in Rn'. assumption.
   remember (EmptyRed s wf) as U eqn: HeqU. clear HeqU.
 
   assert (UU := LR_easy_invert U). destruct UU as (lred & rred & eq).
@@ -36,7 +36,7 @@ Proof.
     unshelve (eapply (RP _ extwf S _ (tRel 0) (tRel 0))).
     apply ReflectVar0; reflexivity. }
   destruct PDnTy as (? & PDnTy).
-  rasimpl in PDnTy.
+  ssimpl in PDnTy.
   apply NTy.Correct in PDnTy as Pconv.
   cbn in Pconv.
 

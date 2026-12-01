@@ -218,7 +218,7 @@ Proof.
   assert (wf : ⟦⊢ Γ⟧) by (eapply NTy.Correct in dnA; boundary).
   assert (wfext : ⟦⊢ Γ ,, A # s⟧) by eauto with typing boundary.
   assert (dnP := LRToDnTy (RP _ wfext ↑ _ _ _ (ReflectVar0 _ eq_refl))).
-  destruct dnP as [NfP dnP]; rasimpl in dnP.
+  destruct dnP as [NfP dnP]; ssimpl in dnP.
 
   assert (dnh := Reify _ Rh); destruct dnh as (? & nfh & dnh &?).
   assert (eq := Deep.Det (Deep.Boundary dnh) _ (Deep.left _ _ dnPx)); subst.
@@ -297,7 +297,7 @@ Proof.
   assert (wf : ⟦⊢ Γ⟧) by (eapply NTy.Correct in dnA; boundary).
   assert (wfext : ⟦⊢ Γ ,, A # s⟧) by eauto with typing boundary.
   assert (dnP := LRToDnTy (RP _ wfext ↑ _ _ _ (ReflectVar0 _ eq_refl))).
-  destruct dnP as [NfP dnP]; rasimpl in dnP.
+  destruct dnP as [NfP dnP]; ssimpl in dnP.
 
   assert (dnh := Reify _ Rh); destruct dnh as (? & nfh & dnh &?).
   assert (eq := Deep.Det (Deep.Boundary dnh) _ (Deep.left _ _ dnPx)); subst.

@@ -42,12 +42,12 @@ Proof.
       cbn in lred, rred.
       unshelve (eapply LR_Pi > [eassumption .. |]).
       * intros ?? τ ?.
-        rasimpl.
+        ssimpl.
         eapply DomRed > [|typeclasses eauto]; assumption.
       * intros ?? τ ??? K.
-        rasimpl. eapply (CodRed _ wf).
+        ssimpl. eapply (CodRed _ wf).
         eapply irrelevance_eq > [..|eassumption].
-        all: now rasimpl.
+        all: now ssimpl.
     + intros ?? []%LR_Pi_R.
       all: apply LR_Pi_R.
       wk with (ρ := ρ) in redl > [| eassumption ..].
@@ -57,9 +57,9 @@ Proof.
       * eassumption.
       * eassumption.
       * intros ?? τ ??? r.
-        eapply irrelevance_eq > [.. | rasimpl; unshelve (apply (do_app _ wf))].
+        eapply irrelevance_eq > [.. | ssimpl; unshelve (apply (do_app _ wf))].
         3: eapply irrelevance_eq > [.. | eassumption].
-        all: now rasimpl.
+        all: now ssimpl.
   - unshelve eexists.
     + eapply LR_Ne > [wk; eassumption ..|].
       change (tU ?s) with (tU $s)⟨ρ⟩.

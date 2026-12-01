@@ -63,7 +63,7 @@ Proof.
   }
 
   unfold ConvertPiReducesTo.
-  rasimpl.
+  ssimpl.
   { eapply convTmEtaAlt; eauto with boundary.
     { eapply convTyRefl; eauto with boundary. }
     { eapply convTyRefl; eauto with boundary. }
@@ -75,7 +75,7 @@ Proof.
       { trans.
         eapply tyconv_conv_subst; tea.
         { eapply conv_subst_scons.
-          { rasimpl. eapply convTmConvert.
+          { ssimpl. eapply convTmConvert.
             ren; eauto with boundary. sym; eassumption.
             eapply wfTmRel; eauto with boundary.
             solve_inctx ().
@@ -83,7 +83,7 @@ Proof.
           eapply conv_subst_refl.
           eapply wf_subst_ren; eauto with boundary.
         }
-        { rasimpl.
+        { ssimpl.
           eapply convTyRefl; eauto with boundary.
         }
       }
@@ -91,7 +91,7 @@ Proof.
         { eapply wfTmApp; eauto with boundary.
           { eapply wfTmConv.
             ren; tea.
-            rasimpl. eapply convTyRefl.
+            ssimpl. eapply convTyRefl.
             eapply wfTyPi.
             ren; tea.
             ren; eauto with boundary.
@@ -101,11 +101,11 @@ Proof.
           eapply wfTmRel; tea.
           solve_inctx ().
         }
-        { rasimpl.
+        { ssimpl.
           eapply tyconv_conv_subst; tea.
           eapply convTyRefl; eauto with boundary.
           { eapply conv_subst_scons.
-            { rasimpl. eapply convTmConvertCong.
+            { ssimpl. eapply convTmConvertCong.
               ren; eauto with boundary. sym; eassumption.
               eapply convTyRefl.
               ren; tea.
@@ -124,12 +124,12 @@ Proof.
     { sym; trans.
       { eapply convTmConv.
         { eapply convTmBeta.
-          { fold rename; rasimpl.
+          { fold rename; ssimpl.
             eapply wfTmConvert; eauto with boundary.
             { trans.
               eapply tyconv_conv_subst; tea.
               { eapply conv_subst_scons.
-                { rasimpl. eapply convTmConvert.
+                { ssimpl. eapply convTmConvert.
                   ren; eauto with boundary. sym; eassumption.
                   eapply wfTmRel; eauto with boundary.
                   solve_inctx ().
@@ -137,7 +137,7 @@ Proof.
                 eapply conv_subst_refl.
                 eapply wf_subst_ren; eauto with boundary.
               }
-              { rasimpl.
+              { ssimpl.
                 eapply convTyRefl; eauto with boundary.
                 ren; tea.
               }
@@ -146,7 +146,7 @@ Proof.
               { eapply wfTmApp.
                 { eapply wfTmConv.
                   ren; tea.
-                  rasimpl. eapply convTyRefl.
+                  ssimpl. eapply convTyRefl.
                   eapply wfTyPi.
                   ren; tea.
                   ren; eauto with boundary.
@@ -156,11 +156,11 @@ Proof.
                 eapply wfTmRel; tea.
                 solve_inctx ().
               }
-              { rasimpl.
+              { ssimpl.
                 eapply tyconv_conv_subst; tea.
                 eapply convTyRefl; eauto with boundary.
                 { eapply conv_subst_scons.
-                  { rasimpl. eapply convTmConvertCong.
+                  { ssimpl. eapply convTmConvertCong.
                     ren; eauto with boundary. sym; eassumption.
                     eapply convTyRefl.
                     ren; tea.
@@ -180,17 +180,17 @@ Proof.
             solve_inctx ().
           }
         }
-        { rasimpl.
+        { ssimpl.
           eapply convTyRefl; eauto with boundary.
         }
       }
-      { fold rename; rasimpl.
+      { fold rename; ssimpl.
         trans.
         { eapply convTmConvert.
           { trans.
             eapply tyconv_conv_subst; tea.
             { eapply conv_subst_scons.
-              { rasimpl. eapply convTmConvert.
+              { ssimpl. eapply convTmConvert.
                 ren; eauto with boundary. sym; eassumption.
                 eapply wfTmRel; eauto with boundary.
                 solve_inctx ().
@@ -198,7 +198,7 @@ Proof.
               eapply conv_subst_refl.
               eapply wf_subst_ren; eauto with boundary.
             }
-            { rasimpl.
+            { ssimpl.
               eapply convTyRefl; eauto with boundary.
             }
           }
@@ -206,7 +206,7 @@ Proof.
             { eapply wfTmApp; eauto with boundary.
               { eapply wfTmConv.
                 ren; eauto with boundary.
-                rasimpl.
+                ssimpl.
                 eapply convTyRefl; eauto with boundary.
                 eapply wfTyPi.
                 ren; tea.
@@ -218,11 +218,11 @@ Proof.
                 solve_inctx ().
               }
             }
-            { rasimpl. eapply convTyRefl; eauto with boundary.
+            { ssimpl. eapply convTyRefl; eauto with boundary.
               dispatch⟦@derivation_subst⟧; eauto with boundary.
               eapply wf_subst_cons.
               eapply wf_subst_ren; eauto with boundary.
-              rasimpl.
+              ssimpl.
               eapply wfTmConvert.
               ren; tea. sym; eassumption.
               eapply wfTmRel; eauto with boundary.
@@ -237,7 +237,7 @@ Proof.
             { eapply convTmRefl; eauto with boundary.
               eapply wfTmConv; eauto with boundary.
               ren; eauto with boundary.
-              rasimpl.
+              ssimpl.
               eapply convTyRefl; eauto with boundary.
               eapply wfTyPi; eauto with boundary.
               ren; eauto with boundary.
@@ -249,11 +249,11 @@ Proof.
               solve_inctx ().
             }
           }
-          { rasimpl.
+          { ssimpl.
             trans.
             eapply tyconv_conv_subst; tea.
             { eapply conv_subst_scons.
-              { rasimpl. eapply convTmConvert.
+              { ssimpl. eapply convTmConvert.
                 ren; eauto with boundary. sym; eassumption.
                 eapply wfTmRel; eauto with boundary.
                 solve_inctx ().
@@ -261,7 +261,7 @@ Proof.
               eapply conv_subst_refl.
               eapply wf_subst_ren; eauto with boundary.
             }
-            { rasimpl.
+            { ssimpl.
               eapply convTyRefl; eauto with boundary.
             }
           }
@@ -647,7 +647,7 @@ Proof.
   pose (conv2 := LRToDecl r2).
   pose (convB := convA_to_convB r1 r2 convA).
   split; intros tu;
-    destruct (Reify _ tu) as [NfT [nft [normt normu]]];
+    destruct (Reify _ tu) as [NfT [nft [normt normu] ] ];
     eapply Reflect.
   - econstructor; eapply Deep.ConvertNe; eauto.
     + rewrite (Deep.Det normA1 _ (Deep.Boundary normt)); exact normt.
@@ -671,7 +671,7 @@ Theorem convert_Empty {A1 B1 A2 B2 Nf}
         tConvert s B1 B2 u ⦂ A2 ≡ B2 # s ⫽ LR_Empty l2 redA2 redB2}.
 Proof.
   intros.
-  destruct (Reify _ H) as [Nft [nft [normt normu]]].
+  destruct (Reify _ H) as [Nft [nft [normt normu] ] ].
   apply LR_Empty_R in H.
 
   eapply LR_Rredstable.
@@ -696,7 +696,7 @@ Theorem convert_Nat {A1 B1 A2 B2 Nf}
         tConvert s B1 B2 u ⦂ A2 ≡ B2 # s ⫽ LR_Nat l2 redA2 redB2}.
 Proof.
   intros.
-  destruct (Reify _ H) as [Nft [nft [normt normu]]].
+  destruct (Reify _ H) as [Nft [nft [normt normu] ] ].
   apply LR_Nat_R in H.
 
   eapply LR_Rredstable.
@@ -749,7 +749,7 @@ Theorem convert_Pi {A1 B1 A2 B2 Nf}
         tConvert s B1 B2 u ⦂ A2 ≡ B2 # s ⫽ LR_Pi l2 notSProp redA2 redB2 DomRed2 CodRed2}.
 Proof.
   intros.
-  destruct (Reify _ H) as [Nft [nft [normt normu]]].
+  destruct (Reify _ H) as [Nft [nft [normt normu] ] ].
   apply LR_Pi_R in H.
 
   eapply LR_Rredstable.
@@ -786,7 +786,7 @@ Proof.
        exact (Deep.toConv normDomA1 _ normDomB1).
     ** intros Δ wf ρ wfρ a a' raa'.
 
-       destruct (Reify _ raa') as [NfA' [nfa [norma norma']]].
+       destruct (Reify _ raa') as [NfA' [nfa [norma norma'] ] ].
 
        assert (Δ ⊢ren ρ ⦂ Γ).
        { eapply Weakening.ren_; tea. }
@@ -821,7 +821,7 @@ Proof.
          tea.
        }
 
-       destruct (Reify _ convert_raa') as [NfA'' [nfca [normca normca']]].
+       destruct (Reify _ convert_raa') as [NfA'' [nfca [normca normca'] ] ].
 
        specialize (IH_Cod Δ wf ρ wfρ _ _ convert_raa' _ _ raa').
        specialize (do_app Δ wf ρ wfρ _ _ convert_raa').
@@ -837,30 +837,30 @@ Proof.
        }
        all: fold rename.
 
-       { rasimpl; cbn.
+       { ssimpl; cbn.
          trans.
          eapply convTmConv.
          eapply convTmBeta; eauto with boundary.
          dispatch⟦@chCtx⟧.
          2: eapply convctx_conv1; ren; tea;
            exact (Deep.toConv normDomA1 _ normDomA2).
-         rasimpl.
+         ssimpl.
          eapply wfTmConvert; eauto with boundary.
          trans.
          eapply tyconv_conv_subst; tea.
          eapply convTyRefl; eauto with boundary.
          eapply conv_subst_scons.
-         rasimpl.
+         ssimpl.
          eapply convTmConvert.
          ren; tea. exact (Deep.toConv normDomA2 _ normDomA1).
          eapply wfTmConv.
          eapply wfTmRel; eauto with boundary.
          econstructor.
-         rasimpl; ren; tea.
+         ssimpl; ren; tea.
          exact (Deep.toConv normDomA1 _ normDomA2).
          eapply conv_subst_refl.
          eapply wf_subst_ren; eauto with boundary.
-         rasimpl.
+         ssimpl.
          ren; tea. exact (Deep.toConv normCodA1 _ normCodA2).
          eapply wfTmConv.
          eapply wfTmApp; eauto with boundary.
@@ -868,7 +868,7 @@ Proof.
          ren; tea. exact (Deep.Correct normt).
          trans.
          ren > [exact (Deep.Correct (WfRedTyPrc.tobig redA1))| |]; tea.
-         rasimpl; eapply convTyRefl; eauto with boundary.
+         ssimpl; eapply convTyRefl; eauto with boundary.
          eapply wfTyPi; eauto with boundary.
          ren; eauto with boundary.
          ren; eauto with boundary.
@@ -887,37 +887,37 @@ Proof.
          eapply wfTmConv.
          eapply wfTmRel; eauto with boundary.
          econstructor.
-         rasimpl; ren; tea.
+         ssimpl; ren; tea.
          exact (Deep.toConv normDomA1 _ normDomA2).
-         rasimpl; eapply convTyRefl; eauto with boundary.
+         ssimpl; eapply convTyRefl; eauto with boundary.
          {
            dispatch⟦@derivation_subst⟧; eauto with boundary.
            eapply wf_subst_cons.
            eapply wf_subst_ren; eauto with boundary.
-           rasimpl.
+           ssimpl.
            eapply wfTmConvert.
            ren; tea. exact (Deep.toConv normDomA2 _ normDomA1).
            eapply wfTmConv.
            eapply wfTmRel; eauto with boundary.
            econstructor.
-           rasimpl; ren; tea.
+           ssimpl; ren; tea.
            exact (Deep.toConv normDomA1 _ normDomA2).
          }
-         rasimpl; eapply convTyRefl; eauto with boundary.
+         ssimpl; eapply convTyRefl; eauto with boundary.
          { dispatch⟦@derivation_subst⟧; eauto with boundary.
            eapply wf_subst_cons.
            eapply wf_subst_ren; eauto with boundary.
            eapply wfTmConv.
            exact (Deep.Correct norma).
-           rasimpl; ren; tea. exact (Deep.toConv normDomA2 _ normDomA1).
+           ssimpl; ren; tea. exact (Deep.toConv normDomA2 _ normDomA1).
          }
-         rasimpl; eapply convTmRefl.
+         ssimpl; eapply convTmRefl.
          eapply wfTmConvert.
          {
            eapply tyconv_conv_subst; tea.
            exact (Deep.toConv normCodA1 _ normCodA2).
            eapply conv_subst_scons.
-           rasimpl.
+           ssimpl.
            eapply convTmConvert.
            ren; tea. exact (Deep.toConv normDomA2 _ normDomA1).
            exact (Deep.Correct norma).
@@ -930,10 +930,10 @@ Proof.
          ren; tea. exact (Deep.Correct normt).
          trans.
          ren > [exact (Deep.Correct (WfRedTyPrc.tobig redA1))| |]; tea.
-         rasimpl; eapply convTyRefl; eauto with boundary.
+         ssimpl; eapply convTyRefl; eauto with boundary.
          eapply wfTyPi; eauto with boundary.
          ren; eauto with boundary.
-         rasimpl; eapply convTyRefl; eauto with boundary.
+         ssimpl; eapply convTyRefl; eauto with boundary.
          { dispatch⟦@derivation_subst⟧; eauto with boundary.
            eapply wf_subst_cons.
            eapply wf_subst_ren; eauto with boundary.
@@ -944,36 +944,36 @@ Proof.
            exact (Deep.Correct norma).
            eapply convTyRefl.
            ren; tea; eauto with boundary.
-           rasimpl; eapply convTyRefl.
+           ssimpl; eapply convTyRefl.
            ren; tea; eauto with boundary.
          }
        }
-       { rasimpl; cbn.
+       { ssimpl; cbn.
          trans.
          eapply convTmConv.
          eapply convTmBeta; eauto with boundary.
          dispatch⟦@chCtx⟧.
          2: { eapply convctx_conv1; ren; tea.
               exact (Deep.toConv normDomA1 _ normDomB2). }
-         rasimpl.
+         ssimpl.
          eapply wfTmConvert; eauto with boundary.
          trans.
          eapply tyconv_conv_subst; tea.
          eapply convTyRefl; eauto with boundary.
          eapply conv_subst_scons.
-         rasimpl.
+         ssimpl.
          eapply convTmConv.
          eapply convTmConvert.
          ren; tea. exact (Deep.toConv normDomB2 _ normDomB1).
          eapply wfTmConv.
          eapply wfTmRel; eauto with boundary.
          econstructor.
-         rasimpl; ren; tea.
+         ssimpl; ren; tea.
          exact (Deep.toConv normDomA1 _ normDomB2).
          ren; tea. exact (Deep.toConv normDomB1 _ normDomA1).
          eapply conv_subst_refl.
          eapply wf_subst_ren; eauto with boundary.
-         rasimpl.
+         ssimpl.
          ren; tea. exact (Deep.toConv normCodB1 _ normCodB2).
          eapply wfTmConv.
          eapply wfTmApp; eauto with boundary.
@@ -981,7 +981,7 @@ Proof.
          ren; tea. exact (Deep.Correct normu).
          trans.
          ren > [exact (Deep.Correct (WfRedTyPrc.tobig redB1))| |]; tea.
-         rasimpl; eapply convTyRefl; eauto with boundary.
+         ssimpl; eapply convTyRefl; eauto with boundary.
          eapply wfTyPi; eauto with boundary.
          ren; eauto with boundary.
          dispatch⟦@chCtx⟧.
@@ -1003,40 +1003,40 @@ Proof.
          eapply wfTmConv.
          eapply wfTmRel; eauto with boundary.
          econstructor.
-         rasimpl; ren; tea.
+         ssimpl; ren; tea.
          exact (Deep.toConv normDomA1 _ normDomB2).
-         rasimpl; eapply convTyRefl; eauto with boundary.
+         ssimpl; eapply convTyRefl; eauto with boundary.
          {
            dispatch⟦@derivation_subst⟧; eauto with boundary.
            eapply wf_subst_cons.
            eapply wf_subst_ren; eauto with boundary.
-           rasimpl.
+           ssimpl.
            eapply wfTmConv.
            eapply wfTmConvert.
            ren; tea. exact (Deep.toConv normDomB2 _ normDomB1).
            eapply wfTmConv.
            eapply wfTmRel; eauto with boundary.
            econstructor.
-           rasimpl; ren; tea.
+           ssimpl; ren; tea.
            exact (Deep.toConv normDomA1 _ normDomB2).
            ren; tea.
            exact (Deep.toConv normDomB1 _ normDomA1).
          }
-         rasimpl; eapply convTyRefl; eauto with boundary.
+         ssimpl; eapply convTyRefl; eauto with boundary.
          { dispatch⟦@derivation_subst⟧; eauto with boundary.
            eapply wf_subst_cons.
            eapply wf_subst_ren; eauto with boundary.
            eapply wfTmConv.
            exact (Deep.Correct norma').
-           rasimpl; ren; tea. exact (Deep.toConv normDomB2 _ normDomA1).
+           ssimpl; ren; tea. exact (Deep.toConv normDomB2 _ normDomA1).
          }
-         rasimpl; eapply convTmRefl.
+         ssimpl; eapply convTmRefl.
          eapply wfTmConvert.
          {
            eapply tyconv_conv_subst; tea.
            exact (Deep.toConv normCodB1 _ normCodB2).
            eapply conv_subst_scons.
-           rasimpl.
+           ssimpl.
            eapply convTmConv.
            eapply convTmConvert.
            ren; tea. exact (Deep.toConv normDomB2 _ normDomB1).
@@ -1051,13 +1051,13 @@ Proof.
          ren; tea. exact (Deep.Correct normu).
          trans.
          ren > [exact (Deep.Correct (WfRedTyPrc.tobig redB1))| |]; tea.
-         rasimpl; eapply convTyRefl; eauto with boundary.
+         ssimpl; eapply convTyRefl; eauto with boundary.
          eapply wfTyPi; eauto with boundary.
          dispatch⟦@chCtx⟧.
          2: { eapply convctx_conv1; ren; tea.
               exact (Deep.toConv normDomA1 _ normDomB1). }
          ren; eauto with boundary.
-         rasimpl; eapply convTyRefl; eauto with boundary.
+         ssimpl; eapply convTyRefl; eauto with boundary.
          { dispatch⟦@derivation_subst⟧; eauto with boundary.
            eapply wf_subst_cons.
            eapply wf_subst_ren; eauto with boundary.
@@ -1068,12 +1068,12 @@ Proof.
            exact (Deep.Correct norma').
            eapply convTyRefl.
            ren; tea; eauto with boundary.
-           rasimpl; ren; tea. exact (Deep.toConv normDomB1 _ normDomA1).
+           ssimpl; ren; tea. exact (Deep.toConv normDomB1 _ normDomA1).
          }
        }
 
        eapply LR_Simpl.
-       2-3: rasimpl; reflexivity.
+       2-3: ssimpl; reflexivity.
        eapply IH_Cod.
 
        {
@@ -1099,7 +1099,7 @@ Proof.
          ren; tea. eapply convTyRefl; eauto with typing boundary.
          eapply convTmConv.
          ren; tea. exact (Deep.Correct redl).
-         rasimpl; eapply convTyRefl.
+         ssimpl; eapply convTyRefl.
          eapply wfTyPi.
          ren; tea; eauto with typing boundary.
          ren; tea; eauto with typing boundary.
@@ -1107,11 +1107,11 @@ Proof.
          eapply wfTmConvert.
          ren; tea. exact (Deep.toConv normDomA2 _ normDomA1).
          exact (Deep.Correct norma).
-         rasimpl; eapply convTyRefl.
+         ssimpl; eapply convTyRefl.
          dispatch⟦@derivation_subst⟧; eauto with boundary.
          eapply wf_subst_cons.
          eapply wf_subst_ren; eauto with boundary.
-         rasimpl.
+         ssimpl.
          eapply wfTmConvert.
          ren; tea. exact (Deep.toConv normDomA2 _ normDomA1).
          exact (Deep.Correct norma).
@@ -1128,7 +1128,7 @@ Proof.
          ren; tea. exact (Deep.Correct normCodB1).
          eapply convTmConv.
          ren; tea. exact (Deep.Correct redr).
-         rasimpl.
+         ssimpl.
          eapply convTyRefl.
          eapply wfTyPi.
          ren; tea; eauto with typing boundary.
@@ -1140,12 +1140,12 @@ Proof.
          eapply wfTmConvert.
          ren; tea. exact (Deep.toConv normDomB2 _ normDomB1).
          exact (Deep.Correct norma').
-         rasimpl.
+         ssimpl.
          eapply convTyRefl.
          dispatch⟦@derivation_subst⟧; eauto with boundary.
          eapply wf_subst_cons.
          eapply wf_subst_ren; eauto with boundary.
-         rasimpl.
+         ssimpl.
          eapply wfTmConv.
          eapply wfTmConvert.
          ren; tea. exact (Deep.toConv normDomB2 _ normDomB1).
@@ -1174,7 +1174,7 @@ Theorem convert_Ne {A1 B1 A2 B2 Nf}
         tConvert s B1 B2 u ⦂ A2 ≡ B2 # s ⫽ LR_Ne l2 redA2 redB2 areNeS2}.
 Proof.
   intros.
-  destruct (Reify _ H) as [Nft [nft [normt normu]]].
+  destruct (Reify _ H) as [Nft [nft [normt normu] ] ].
   apply LR_Ne_R in H.
 
   eapply LR_Rredstable.
@@ -1206,7 +1206,7 @@ Theorem convert_U {A1 B1 A2 B2 Nf}
         tConvert sType B1 B2 u ⦂ A2 ≡ B2 # sType ⫽ LR_U (s := s) redA2 redB2}.
 Proof.
   intros.
-  destruct (Reify _ H) as [Nft [nft [normt normu]]].
+  destruct (Reify _ H) as [Nft [nft [normt normu] ] ].
   apply LR_U_R in H.
 
   eapply LR_Rredstable.
@@ -1229,7 +1229,7 @@ Theorem convert_IdType {A1 B1 A2 B2 Nf}
         tConvert sSProp B1 B2 u ⦂ A2 ≡ B2 # sSProp ⫽ LR_IdType (s := s) (lhsA := lhsA2) (rhsA := rhsA2) (lhsB := lhsB2) (rhsB := rhsB2) redA2 redB2 Rlhs2 Rrhs2}.
 Proof.
   intros.
-  destruct (Reify _ H) as [Nft [nft [normt normu]]].
+  destruct (Reify _ H) as [Nft [nft [normt normu] ] ].
   apply LR_IdType_R in H.
 
   eapply LR_Rredstable.
@@ -1278,7 +1278,7 @@ Theorem convert_Id {A1 B1 A2 B2 Nf}
         tConvert sSProp B1 B2 u ⦂ A2 ≡ B2 # sSProp ⫽ LR_Id (s := s) (tyA := tyA2) (tyB := tyB2) (lhsA := lhsA2) (rhsA := rhsA2) (lhsB := lhsB2) (rhsB := rhsB2) redA2 redB2 Rty2 Rlhs2 Rrhs2}.
 Proof.
   intros.
-  destruct (Reify _ H) as [Nft [nft [normt normu]]].
+  destruct (Reify _ H) as [Nft [nft [normt normu] ] ].
   apply LR_Id_R in H.
 
   eapply LR_Rredstable.
@@ -1332,8 +1332,8 @@ Proof.
   all: try (pose (conv1 := LRToDecl r1)).
   all: try (pose (conv2 := LRToDecl r2)).
   all: try (pose (convB := convA_to_convB r1 r2 convA)).
-  all: destruct (ReifyReflect.LRToDnTy r1) as [Nf1 [normA1 normB1]].
-  all: destruct (ReifyReflect.LRToDnTy r2) as [Nf2 [normA2 normB2]].
+  all: destruct (ReifyReflect.LRToDnTy r1) as [Nf1 [normA1 normB1] ].
+  all: destruct (ReifyReflect.LRToDnTy r2) as [Nf2 [normA2 normB2] ].
   all: try (destruct areNeS as [areNeS1 areNeS2]).
   all: destruct (tm_EqDec Nf1 Nf2) as [eqNf|neqNf];
     try (destruct eqNf).
@@ -1352,11 +1352,11 @@ Proof.
   all: destruct (WhnfLemma
                    (WfRedTyPrc.ntyToNfty lred normA1)
                    (WfRedTyPrc.ntyToNfty rred normB1))
-    as [[] SameWhnfAB1].
+    as [ [] SameWhnfAB1].
   all: destruct (WhnfLemma
                    (WfRedTyPrc.ntyToNfty lred0 normA2)
                    (WfRedTyPrc.ntyToNfty rred0 normB2))
-    as [[] SameWhnfAB2].
+    as [ [] SameWhnfAB2].
 
   - (* Empty/Empty *)
     split; intros H.
@@ -1433,7 +1433,7 @@ Proof.
         eapply tyconv_conv_subst; tea.
         exact (Deep.toConv normCod _ normCod0).
         eapply conv_subst_scons.
-        rasimpl; tea.
+        ssimpl; tea.
         eapply conv_subst_refl.
         eapply wf_subst_ren; eauto with boundary.
         reflexivity.
@@ -1474,7 +1474,7 @@ Proof.
         eapply tyconv_conv_subst; tea.
         exact (Deep.toConv normCod _ normCod0).
         eapply conv_subst_scons.
-        rasimpl; sym; tea.
+        ssimpl; sym; tea.
         eapply conv_subst_refl.
         eapply wf_subst_ren; eauto with boundary.
         reflexivity.
@@ -1485,7 +1485,7 @@ Proof.
       econstructor.
       eassumption.
       eassumption.
-      intros [[] SameWhnf]; apply neqCod0;
+      intros [ [] SameWhnf]; apply neqCod0;
         dependent destruction SameWhnf; try discriminate.
       destruct H0 as [normCod_ normCod0_].
       apply Deep.ChCtx with (Δ := Γ ,, Dom0 # sD) in normCod0_.
@@ -1498,7 +1498,7 @@ Proof.
       econstructor.
       eassumption.
       eassumption.
-      intros [[] SameWhnf]; apply neqDom0;
+      intros [ [] SameWhnf]; apply neqDom0;
         dependent destruction SameWhnf; try discriminate.
       destruct H as [normDom_ normDom0_].
       rewrite (Deep.Det normDom _ normDom_).
@@ -1509,7 +1509,7 @@ Proof.
       econstructor.
       eassumption.
       eassumption.
-      intros [[] SameWhnf]; apply neqsD;
+      intros [ [] SameWhnf]; apply neqsD;
         dependent destruction SameWhnf; try discriminate.
       reflexivity.
 
@@ -1527,7 +1527,7 @@ Proof.
       econstructor.
       eassumption.
       eassumption.
-      intros [[] SameWhnf]; apply neqneu0.
+      intros [ [] SameWhnf]; apply neqneu0.
       rewrite (headTyNe areNeS1) in SameWhnf.
       dependent destruction SameWhnf; try discriminate.
       destruct H as [neuA neuA0].
@@ -1548,7 +1548,7 @@ Proof.
       econstructor.
       eassumption.
       eassumption.
-      intros [[] SameWhnf]; apply neqsD;
+      intros [ [] SameWhnf]; apply neqsD;
         dependent destruction SameWhnf; try discriminate.
       assumption.
 
@@ -1563,7 +1563,7 @@ Proof.
       econstructor.
       eassumption.
       eassumption.
-      intros [[] SameWhnf]; apply neqsD;
+      intros [ [] SameWhnf]; apply neqsD;
         dependent destruction SameWhnf; try discriminate.
       assumption.
 
@@ -1579,7 +1579,7 @@ Proof.
       econstructor.
       eassumption.
       eassumption.
-      intros [[] SameWhnf]; apply neqsD;
+      intros [ [] SameWhnf]; apply neqsD;
         dependent destruction SameWhnf; try discriminate.
       assumption.
 Qed.
@@ -1618,11 +1618,11 @@ Lemma convertIdRedSym `(RA : Γ ⊩⟨ l ⟩ A1 ≡ A2 # s)
   × (forall `(Rtu : Γ ⊩⟨ l ⟩ t ≡ u ⦂ A2 ≡ B2 # s ⫽ r2), Γ ⊩⟨ l ⟩ tConvert s A2 A1 t ≡ u ⦂ A2 ≡ B2 # s ⫽ r2).
 Proof.
   induction RA using LR_rect; intros T; assert (RAB : T) by (lrconstructor (); eassumption); unfold &T in RAB.
-  all: assert (dnAB := LRToDnTy RAB); destruct dnAB as [Nf []].
+  all: assert (dnAB := LRToDnTy RAB); destruct dnAB as [Nf [] ].
   1,2,5-8: intros; split; intros; (eapply LR_RredstableL; tea) > [|eapply convertIdDecl; tea; eapply symmetry; tea].
   1-12: trans >
     [ (eapply redsConvertCong'; tea) > [reflexivity|(eapply WfRedTyPrc.tobig; tea)..]|
-     eapply Deep.RedStep > [|reflexivity]].
+     eapply Deep.RedStep > [|reflexivity] ].
   1,2: eapply Deep.ConvertRedEmpty.
   1,2: eapply Deep.ConvertRedNat.
   1,2: destruct areNeS; eapply Deep.ConvertRedNe; tea; eapply (@Deep.Whnf ltac2:(apply ne)); tea.
@@ -1648,7 +1648,7 @@ Proof.
   intros;split; intros; eapply LR_RredstableL.
   2:{
     trans > [ (eapply redsConvertCong'; tea) > [reflexivity|(eapply WfRedTyPrc.tobig; tea)..]|
-    eapply Deep.RedStep > [|reflexivity]].
+    eapply Deep.RedStep > [|reflexivity] ].
     eapply Deep.ConvertRedPi; eapply DnTyAntiStable0 > [eapply WfRedTyPrc.tobig|]; tea.
   }
   2:{
@@ -1670,16 +1670,16 @@ Proof.
       eapply irrelevance.
       unshelve (eapply EtaRed).
       1: eapply LR_anylevel; tea.
-      1: unshelve (intros; rasimpl; eapply LR_anylevel; eapply CodRed; eapply irrelevance; tea); tea.
+      1: unshelve (intros; ssimpl; eapply LR_anylevel; eapply CodRed; eapply irrelevance; tea); tea.
       2: unshelve (eapply LRredTyPrcstableL; eapply transportR, LR_R_symmetry; tea).
       eapply WfRedTyPrc.tobig; tea.
     }
     eapply irrelevance.
     unshelve (eapply LambdaRed).
     1: eapply LR_anylevel; tea.
-    1: unshelve (intros; rasimpl; eapply LR_anylevel; eapply CodRed; eapply irrelevance; tea); tea.
+    1: unshelve (intros; ssimpl; eapply LR_anylevel; eapply CodRed; eapply irrelevance; tea); tea.
     intros.
-    unshelve (eapply irrelevance_eq; rasimpl; try reflexivity).
+    unshelve (eapply irrelevance_eq; ssimpl; try reflexivity).
     2: unshelve (eapply CodRed, irrelevance; tea); tea.
     eapply transportL.
     eapply X0.
@@ -1692,17 +1692,17 @@ Proof.
       eapply LR_R_symmetry, irrelevance; tea.
     - eapply irrelevance_eq.
       3: unshelve (eapply AppRed).
-      1,2: now rasimpl.
+      1,2: now ssimpl.
       1: eapply LR_anylevel, DomRed; tea.
-      1: intros; rasimpl; eapply LR_anylevel, CodRed; tea.
-      1: eapply irrelevance_eq > [..|tea]; now rasimpl.
+      1: intros; ssimpl; eapply LR_anylevel, CodRed; tea.
+      1: eapply irrelevance_eq > [..|tea]; now ssimpl.
       1: eapply irrelevance_eq.
       3:{
         eapply weakening.
         unshelve (eapply LRredTyPrcstableL, LRredTyPrcstableR, transportR, LR_R_reflL, irrelevance; tea).
         1,3,5: tea.
       }
-      1,2: now rasimpl.
+      1,2: now ssimpl.
       eapply transportL, X; tea.
       1: eapply DomRed; tea.
       eapply transportL; tea.
@@ -1711,7 +1711,7 @@ Proof.
   (* Symmetric cases *)
   2:{
     trans > [ (eapply redsConvertCong'; tea) > [reflexivity|(eapply WfRedTyPrc.tobig; tea)..]|
-    eapply Deep.RedStep > [|reflexivity]].
+    eapply Deep.RedStep > [|reflexivity] ].
     eapply Deep.ConvertRedPi; eapply DnTyAntiStable0 > [eapply WfRedTyPrc.tobig|]; tea.
   }
   2:{
@@ -1736,16 +1736,16 @@ Proof.
       eapply irrelevance.
       unshelve (eapply EtaRed).
       1: eapply symmetry, LR_anylevel; tea.
-      1: unshelve (intros; rasimpl; eapply symmetry, LR_anylevel; eapply CodRed; eapply irrelevance; eapply symmetry in H; tea); tea.
+      1: unshelve (intros; ssimpl; eapply symmetry, LR_anylevel; eapply CodRed; eapply irrelevance; eapply symmetry in H; tea); tea.
       2: unshelve (eapply LRredTyPrcstableL; eapply transportR, LR_R_symmetry; tea).
       eapply WfRedTyPrc.tobig; tea.
     }
     eapply irrelevance.
     unshelve (eapply LambdaRed).
     1: eapply symmetry, LR_anylevel; tea.
-    1: unshelve (intros; rasimpl; eapply symmetry, LR_anylevel; eapply CodRed; eapply irrelevance; eapply symmetry in H; tea); tea.
+    1: unshelve (intros; ssimpl; eapply symmetry, LR_anylevel; eapply CodRed; eapply irrelevance; eapply symmetry in H; tea); tea.
     intros.
-    unshelve (eapply irrelevance_eq; rasimpl; try reflexivity).
+    unshelve (eapply irrelevance_eq; ssimpl; try reflexivity).
     2: unshelve (eapply symmetry, CodRed, irrelevance; eapply symmetry in r; tea); tea.
     eapply transportL.
     eapply X0.
@@ -1759,10 +1759,10 @@ Proof.
       eapply LR_R_symmetry, irrelevance; tea.
     - eapply irrelevance_eq.
       3: unshelve (eapply AppRed).
-      1,2: now rasimpl.
+      1,2: now ssimpl.
       1: eapply symmetry, LR_anylevel, DomRed; tea.
-      1: intros; rasimpl; eapply symmetry, LR_anylevel, CodRed; eapply symmetry in H.
-      1: eapply irrelevance_eq > [..|tea]; now rasimpl.
+      1: intros; ssimpl; eapply symmetry, LR_anylevel, CodRed; eapply symmetry in H.
+      1: eapply irrelevance_eq > [..|tea]; now ssimpl.
       1: eapply irrelevance_eq.
       3:{
         eapply weakening.
@@ -1770,7 +1770,7 @@ Proof.
         1,5: tea.
         2: exact lred.
       }
-      1,2: now rasimpl.
+      1,2: now ssimpl.
       eapply transportL, X; tea.
       1: eapply symmetry, DomRed; tea.
       eapply transportL; tea.

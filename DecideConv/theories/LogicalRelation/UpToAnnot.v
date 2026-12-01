@@ -104,7 +104,7 @@ Proof.
   econstructor; tea.
   eapply CorrectTy in H; tea.
   eapply CorrectTy in annot ; tea.
-  trans > [sym; tea|trans > [|tea]]; tea.
+  trans > [sym; tea|trans > [|tea] ]; tea.
 Qed.
 
 Lemma WfTmRedStable `(H : Γ ⊢ t ~annot u # s) `(red : Γ ⊢ t ↝* t' ⦂ A # s)
@@ -119,7 +119,7 @@ Proof.
   econstructor; tea.
   eapply CorrectTm in H; tea.
   eapply CorrectTm in annot ; tea.
-  trans > [sym; tea|trans > [|tea]]; tea.
+  trans > [sym; tea|trans > [|tea] ]; tea.
 Qed.
 
 Lemma WfTyPrcRedStable `(H : Γ ⊢ A ~annot B # sType) `(red : Γ ⊢⟨ l ⟩ A ↝* A' # s)
@@ -225,8 +225,8 @@ Proof.
       { eapply LRToDecl.
         eapply (CodRed (Δ ,, Dom⟨ρ⟩ # sD) extwf (S >>r ρ) _ (tRel 0) (tRel 0)).
         apply ReflectVar0.
-        now rasimpl.  }
-      rasimpl in CodConv.
+        now ssimpl.  }
+      ssimpl in CodConv.
 
       eapply X0 > [..|apply do_app].
       econstructor.
@@ -234,7 +234,7 @@ Proof.
       * eapply NTy.ChCtx.
         2:{ eapply Props.convctx_conv1. eassumption. }
         refl. sym. unshelve (eapply LRToDnTy).
-        2: rewrite up_ren_subst_eq; eapply (CodRed _ extwf); apply ReflectVar0 ; now rasimpl.
+        2: rewrite up_ren_subst_eq; eapply (CodRed _ extwf); apply ReflectVar0 ; now ssimpl.
       * refl right; tea.
   - destruct r.
     2:{ eapply CorrectTm in uptor > [|eassumption]. constructor; eauto with boundary; fail. }

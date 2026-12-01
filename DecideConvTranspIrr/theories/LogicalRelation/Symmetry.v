@@ -43,7 +43,7 @@ Proof.
       apply convTyEl in conv.
       apply convTySym in conv as conv'.
       split; intros H%LR_Ne_R; apply LR_Ne_R;
-      (dependent induction H > [|constructor > [assumption|eapply wfTmConv; eassumption ..]]).
+      (dependent induction H > [|constructor > [assumption|eapply wfTmConv; eassumption ..] ]).
       all: (econstructor; tea) > [eapply WfRedTm.conv; eassumption ..
           |sym; eapply NeTm.Conv; eassumption].
   - unshelve eexists.

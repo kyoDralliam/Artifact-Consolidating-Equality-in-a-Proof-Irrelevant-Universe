@@ -228,7 +228,7 @@ Proof.
   assert (wf : ⟦⊢ Γ⟧) by (eapply NTy.Correct in dnA; boundary).
   assert (wfext : ⟦⊢ Γ ,, A # s⟧) by eauto with typing boundary.
   assert (dnP := LRToDnTy (RP _ wfext ↑ _ _ _ (ReflectVar0 _ eq_refl))).
-  destruct dnP as [NfP dnP]; rasimpl in dnP.
+  destruct dnP as [NfP dnP]; ssimpl in dnP.
 
   assert (dnh := Reify _ Rh); destruct dnh as (? & nfh & dnh &?).
   assert (eq := Deep.Det (Deep.Boundary dnh) _ (Deep.left _ _ dnPx)); subst.
@@ -277,7 +277,7 @@ Proof.
     + eapply convTmTranspConvert ; eauto with boundary.
       eapply Reify in Rp; destruct Rp as (?&?&?); boundary.
     + eapply convTmTranspConvert ; eauto with boundary.
-      * destruct (Reify (IdRed RA RA Rx Ry) Rp) as [Nfp [nfp [ntmp ntmp']]].
+      * destruct (Reify (IdRed RA RA Rx Ry) Rp) as [Nfp [nfp [ntmp ntmp'] ] ].
         exact (Deep.ntmCorrect ntmp').
 
   (* Option 2 : A and B are not convertible and cast is neutral *)
@@ -328,7 +328,7 @@ Proof.
   assert (wfext : ⟦⊢ Γ ,, A # s⟧) by eauto with typing boundary.
   assert (wfid : Γ ⊢wk rid ⦂ Γ) by exact rid_wf.
   assert (dnP := LRToDnTy (RP _ wfext ↑ _ _ _ (ReflectVar0 _ eq_refl))).
-  destruct dnP as [NfP dnP]; rasimpl in dnP.
+  destruct dnP as [NfP dnP]; ssimpl in dnP.
 
   assert(Rxy' : Γ ⊩⟨ Large ⟩ x ≡ y' ⦂ A ≡ A' # s ⫽ RA).
   { eapply transportR.
@@ -343,8 +343,8 @@ Proof.
     assert(Γ ⊩⟨ Large ⟩ x ≡ y' ⦂ A ⟨ rid ⟩ ≡ A' ⟨ rid ⟩ # s ⫽ fst (weakening RA wf wfid)) as RAid.
     eapply irrelevance_up_to_eq.
     exact Rxy'.
-    rasimpl; reflexivity.
-    rasimpl; reflexivity.
+    ssimpl; reflexivity.
+    ssimpl; reflexivity.
     specialize (RP RAid).
     exact RP.
   } 
@@ -357,9 +357,9 @@ Proof.
 
   assert ⟦Γ ⊢ P [y ..] ≡ P' [y' ..] # sP⟧ by boundary.
 
-  assert(A ⟨ rid ⟩ = A) as pA. rasimpl. reflexivity.
+  assert(A ⟨ rid ⟩ = A) as pA. ssimpl. reflexivity.
   
-  assert (dnxy := Reify RAA Rxy); destruct dnxy as [Nfxy [nfxy [nfx' nfy']]].
+  assert (dnxy := Reify RAA Rxy); destruct dnxy as [Nfxy [nfxy [nfx' nfy'] ] ].
   assert (RPxy : Γ ⊩⟨ Large ⟩ P[x..] ≡ P[y..] # sP).
   {
     eapply transitivity.

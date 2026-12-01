@@ -139,11 +139,11 @@ Proof.
   cbn.
   unshelve (eapply PiRed).
   - eapply (RDom _ wf). eassumption.
-  - intros * r. rasimpl. eapply (RCod _ wf0).
+  - intros * r. ssimpl. eapply (RCod _ wf0).
     unshelve econstructor.
     + unfold rscomp. cbn. eapply (RenTelRed _ wf0 _), TelRed_irrelevance; eassumption.
     + unshelve (eapply transportR, (LR_R_eqty _ _ eq_refl); eassumption).
-      rasimpl. reflexivity.
+      ssimpl. reflexivity.
 Qed.
 
 
@@ -168,18 +168,18 @@ Proof.
     eapply irrelevance.
     cbn. unshelve (eapply LambdaRed).
     + eapply (RDom _ wf). eapply TelRed_irrelevance. eassumption.
-    + intros ?*r. rasimpl. eapply (RCod _ wf0).
+    + intros ?*r. ssimpl. eapply (RCod _ wf0).
       unshelve econstructor.
       * eapply (RenTelRed _ wf0 _). eapply TelRed_irrelevance. eassumption.
       * unshelve (eapply (LR_R_eqty _ _ eq_refl); eapply transportR; eassumption).
-        rasimpl; reflexivity.
+        ssimpl; reflexivity.
     + intros ?*.
-      unshelve (eapply (LR_R_eqty _ _ eq_refl); eapply transportR; rasimpl; eapply (RBody _ wf0)).
-      1: rasimpl; reflexivity.
+      unshelve (eapply (LR_R_eqty _ _ eq_refl); eapply transportR; ssimpl; eapply (RBody _ wf0)).
+      1: ssimpl; reflexivity.
       unshelve econstructor.
       * eapply (RenTelRed _ wf0 _). eapply TelRed_irrelevance. eassumption.
       * unshelve (eapply (LR_R_eqty _ _ eq_refl); eapply transportR; eassumption).
-        rasimpl; reflexivity.
+        ssimpl; reflexivity.
 Qed.
 
 Lemma AppFL
@@ -198,7 +198,7 @@ Proof.
 
   exists RΓ1.
   eassert _ as K > [|exists K].
-  - intros ?* r. rasimpl. eapply FLTyReflL in RCod as RCod'. eapply (RCod' _ wf).
+  - intros ?* r. ssimpl. eapply FLTyReflL in RCod as RCod'. eapply (RCod' _ wf).
     unshelve econstructor.
     + unfold rscomp. cbn. eapply TelRed_irrelevance. eassumption.
     + eapply irrelevance. eapply FLTmReflL in RArg as RArg'. cbn.
@@ -207,14 +207,14 @@ Proof.
   - intros ?*.
     eapply transportR.
     unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply AppRed).
-    + rasimpl. reflexivity.
+    + ssimpl. reflexivity.
     + eapply (RDom _ wf). assumption.
-    + intros * r. rasimpl. eapply (RCod _ wf0).
+    + intros * r. ssimpl. eapply (RCod _ wf0).
       unshelve econstructor.
       eapply TelRed_irrelevance. eapply (RenTelRed _ wf0 _). eassumption.
       unshelve (eapply transportR;
       eapply (LR_R_eqty _ _ eq_refl); eassumption).
-      rasimpl; reflexivity.
+      ssimpl; reflexivity.
     + eapply transportR. unshelve (eapply (RFun _ wf)).
       eapply TelRed_irrelevance. eassumption.
     + eapply transportR. unshelve (eapply (RArg _ wf)).
@@ -247,7 +247,7 @@ Proof.
   exists RΓ1.
   eassert _ as K > [|exists K].
   - intros ? * r.
-    rasimpl.
+    ssimpl.
     eapply (RP' _ wf).
     unshelve econstructor.
     + eapply TelRed_irrelevance. eassumption.
@@ -255,9 +255,9 @@ Proof.
   - intros ?*.
     eapply transportR.
     unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply (NatElimRed wf)).
-    + rasimpl. reflexivity.
+    + ssimpl. reflexivity.
     + assumption.
-    + intros * wfρ * r. rasimpl.
+    + intros * wfρ * r. ssimpl.
       eapply (RP _ wf0).
       unshelve econstructor.
       * eapply TelRed_irrelevance.
@@ -266,17 +266,17 @@ Proof.
     + assumption.
     + eapply transportR.
       unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply (Rz _ wf)).
-      * rasimpl. reflexivity.
+      * ssimpl. reflexivity.
       * eapply TelRed_irrelevance. eassumption.
     + intros ?* r.
       eapply transportR.
-      unshelve (eapply (LR_R_eqty _ _ eq_refl); rasimpl; cbn; eapply (Rs _ wf0)).
+      unshelve (eapply (LR_R_eqty _ _ eq_refl); ssimpl; cbn; eapply (Rs _ wf0)).
       2: unshelve econstructor > [unshelve econstructor|].
-      * rasimpl. reflexivity.
+      * ssimpl. reflexivity.
       * eapply TelRed_irrelevance. eapply (RenTelRed _ wf0 _). eassumption.
       * eapply irrelevance. eassumption.
       * eapply transportR. unshelve (eapply (LR_R_eqty _ _ eq_refl); eassumption).
-        rasimpl. reflexivity.
+        ssimpl. reflexivity.
     + eapply irrelevance.
       unshelve (eapply (RArg _ wf)). eassumption.
 Qed.
@@ -298,7 +298,7 @@ Proof.
   eexists.
   eassert _ as K > [|exists K].
   - intros ?*r.
-    rasimpl.
+    ssimpl.
     eapply (RP' _ wf).
     unshelve econstructor.
     + eassumption.
@@ -307,9 +307,9 @@ Proof.
   - intros ?*.
     eapply transportR.
     unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply (EmptyElimRed s wf)).
-    + rasimpl. reflexivity.
+    + ssimpl. reflexivity.
     + assumption.
-    + intros ?* wfρ * r. rasimpl. unshelve (eapply (RP _ wf0)).
+    + intros ?* wfρ * r. ssimpl. unshelve (eapply (RP _ wf0)).
       unshelve econstructor.
       * eapply (RenTelRed _ wf0 _). eassumption.
       * eapply irrelevance. eassumption.
@@ -327,7 +327,7 @@ Proof.
     fold (TelRed_snoc InitRel HeadRel).
     intros ?* r.
     destruct r as (r1 & r2).
-    rasimpl.
+    ssimpl.
     eapply (HeadRel _ wf).
     assumption.
   - dependent destruction RΓ using TelRed_rect. clear X.
@@ -335,7 +335,7 @@ Proof.
     specialize (IHctx InitRel).
     intros ?* r.
     destruct r as (r1 & r2).
-    rasimpl.
+    ssimpl.
     eapply (IHctx _ wf).
     assumption.
 Qed.
@@ -353,7 +353,7 @@ Proof.
     intros ?*.
     destruct rσσ' as (r1 & r2).
     eapply irrelevance_eq. 3: eassumption.
-    all: rasimpl; reflexivity.
+    all: ssimpl; reflexivity.
   - dependent destruction RΓ using TelRed_rect. clear X.
     fold (TelRed_snoc InitRel HeadRel).
     specialize (IHctx InitRel).
@@ -361,7 +361,7 @@ Proof.
     destruct rσσ' as (r1 & r2).
     assert (rr := IHctx _ _ _ _ r1).
     eapply irrelevance_eq. 3: eassumption.
-    all: rasimpl; reflexivity.
+    all: ssimpl; reflexivity.
 Qed.
 
 Lemma UFL s
@@ -391,12 +391,12 @@ Proof.
   eapply irrelevance.
   unshelve (eapply ImpredicativePiRed); tea; fold substitute.
   - eapply (RDom _ wf). eapply TelRed_irrelevance; eassumption.
-  - intros * r. rasimpl.
+  - intros * r. ssimpl.
     unshelve (eapply irrelevance; eapply (RCod _ wf0)).
     unshelve econstructor.
     + unfold rscomp. cbn. eapply (RenTelRed _ wf0 _), TelRed_irrelevance; eassumption.
     + unshelve (eapply transportR, (LR_R_eqty _ _ eq_refl); eassumption).
-      rasimpl. reflexivity.
+      ssimpl. reflexivity.
 Qed.
 
 Lemma SmallNatFL s
@@ -439,13 +439,13 @@ Proof.
   cbn.
   unshelve (eapply (SmallPiRed wf)).
   - eapply irrelevance. unshelve (eapply (RDom _ wf)). eassumption.
-  - intros * r. rasimpl.
+  - intros * r. ssimpl.
     eapply irrelevance.
     unshelve (eapply (RCod _ wf0)).
     unshelve econstructor.
     + unfold rscomp. cbn. eapply (RenTelRed _ wf0 _), TelRed_irrelevance; eassumption.
     + unshelve (eapply transportR, (LR_R_eqty _ _ eq_refl); eassumption).
-      rasimpl. reflexivity.
+      ssimpl. reflexivity.
 Qed.
 
 Lemma ElFL
@@ -512,7 +512,7 @@ Proof.
   exists InitRel.
   eassert _ as K > [|exists K].
   - intros ?*r.
-    rasimpl.
+    ssimpl.
     eapply (RP _ wf).
     unshelve econstructor.
     + assumption.
@@ -521,27 +521,27 @@ Proof.
     eapply irrelevance_eq.
     3: cbn; unshelve (eapply (NatElimZeroRed wf (P' := P[up_subst σ'])
       _ _ _ (hs' := hs[up_subst (up_subst σ')]))).
-    1-2: rasimpl; reflexivity.
+    1-2: ssimpl; reflexivity.
     + assumption.
     + intros ?* wfρ * r.
-      rasimpl. eapply (RP _ wf0).
+      ssimpl. eapply (RP _ wf0).
       unshelve econstructor.
       * eapply (RenTelRed _ wf0 _). eassumption.
       * eapply irrelevance. eassumption.
     + assumption.
     + eapply transportR.
       unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply (Rz _ wf)).
-      * rasimpl. reflexivity.
+      * ssimpl. reflexivity.
       * eapply TelRed_irrelevance. eassumption.
     + intros ?*r.
       eapply transportR.
-      unshelve (eapply (LR_R_eqty _ _ eq_refl); rasimpl; eapply (Rs _ wf0)).
-      * rasimpl. reflexivity.
+      unshelve (eapply (LR_R_eqty _ _ eq_refl); ssimpl; eapply (Rs _ wf0)).
+      * ssimpl. reflexivity.
       * unshelve econstructor > [unshelve econstructor|].
         -- eapply (RenTelRed _ wf0 _). eapply TelRed_irrelevance. eassumption.
         -- eapply irrelevance. eassumption.
         -- eapply irrelevance_eq. 3: exact r.
-           all: rasimpl; reflexivity.
+           all: ssimpl; reflexivity.
 Qed.
 
 Lemma NatElimSuccFL
@@ -569,7 +569,7 @@ Proof.
   exists InitRel.
   eassert _ as K > [|exists K].
   - intros ?*r.
-    rasimpl.
+    ssimpl.
     eapply (RP _ wf).
     unshelve econstructor.
     + assumption.
@@ -581,27 +581,27 @@ Proof.
     3: eassert ((hs [tNatElim s P hz hs t .: t ..]) [σ'] = _) as ->.
     4: cbn; unshelve (eapply (NatElimSuccRed wf (P' := P[up_subst σ'])
       _ _ (hz' := hz[σ']) _ (hs' := hs[up_subst (up_subst σ')]) _ (n' := t[σ']))).
-    1-3: rasimpl; reflexivity.
+    1-3: ssimpl; reflexivity.
     + assumption.
     + intros ?* wfρ * r.
-      rasimpl. eapply (RP _ wf0).
+      ssimpl. eapply (RP _ wf0).
       unshelve econstructor.
       * eapply (RenTelRed _ wf0 _). eassumption.
       * eapply irrelevance. eassumption.
     + assumption.
     + eapply transportR.
       unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply (Rz _ wf)).
-      * rasimpl. reflexivity.
+      * ssimpl. reflexivity.
       * eapply TelRed_irrelevance. eassumption.
     + intros ?*r.
       eapply transportR.
-      unshelve (eapply (LR_R_eqty _ _ eq_refl); rasimpl; eapply (Rs _ wf0)).
-      * rasimpl. reflexivity.
+      unshelve (eapply (LR_R_eqty _ _ eq_refl); ssimpl; eapply (Rs _ wf0)).
+      * ssimpl. reflexivity.
       * unshelve econstructor > [unshelve econstructor|].
         -- eapply (RenTelRed _ wf0 _). eapply TelRed_irrelevance. eassumption.
         -- eapply irrelevance. eassumption.
         -- eapply irrelevance_eq. 3: exact r.
-           all: rasimpl; reflexivity.
+           all: ssimpl; reflexivity.
     + eapply irrelevance.
       unshelve (eapply (Rt _ wf)).
       eapply TelRed_irrelevance.
@@ -623,7 +623,7 @@ Proof.
   exists RΓ1.
   eassert _ as K > [|exists K].
   - intros ?*r.
-    rasimpl.
+    ssimpl.
     eapply (RCod _ wf).
     unshelve econstructor.
     + eapply TelRed_irrelevance. eassumption.
@@ -632,28 +632,28 @@ Proof.
   - intros ?*.
     eapply irrelevance_eq.
     3: eassert (t[a ..][σ'] = _) as ->.
-    4: rasimpl; cbn; unshelve (eapply @BetaRed
+    4: ssimpl; cbn; unshelve (eapply @BetaRed
       with (Dom' := Dom[σ']) (Cod' := Cod[up_subst σ'])
            (t' := t[up_subst σ']) (a' := a[σ'])).
-    1-3: rasimpl; reflexivity.
+    1-3: ssimpl; reflexivity.
     + eapply (RDom' _ wf). eapply TelRed_irrelevance. eassumption.
     + intros ?* r.
-      rasimpl.
+      ssimpl.
       eapply (RCod _ wf0).
       unshelve econstructor.
       * eapply (RenTelRed _ wf0 _). eapply TelRed_irrelevance. eassumption.
       * eapply transportR.
         unshelve (eapply (LR_R_eqty _ _ eq_refl); eassumption).
-        rasimpl. reflexivity.
+        ssimpl. reflexivity.
     + intros ?*.
       eapply transportR.
-      unshelve (eapply (LR_R_eqty _ _ eq_refl); rasimpl; eapply (RFun _ wf0)).
-      rasimpl. reflexivity.
+      unshelve (eapply (LR_R_eqty _ _ eq_refl); ssimpl; eapply (RFun _ wf0)).
+      ssimpl. reflexivity.
       unshelve econstructor.
       * eapply (RenTelRed _ wf0 _). eapply TelRed_irrelevance. eassumption.
       * eapply transportR.
         unshelve (eapply (LR_R_eqty _ _ eq_refl); eassumption).
-        rasimpl. reflexivity.
+        ssimpl. reflexivity.
    + eapply irrelevance.
      unshelve (eapply (RArg _ wf)).
      eapply TelRed_irrelevance. eassumption.
@@ -678,7 +678,7 @@ Proof.
     assert (e := WfRedTyPrc.NoRed rred ltac2:(constructor)).
     injection e; intros; subst.
     assert (DomR := DomRed _ wf rid _).
-    rasimpl in DomR.
+    ssimpl in DomR.
     assumption.
   - destruct RDom as (RΓ2 & RDom).
     unshelve eexists.
@@ -694,8 +694,8 @@ Proof.
       unshelve (eapply (LR_R_eqty _ _ eq_refl) in r2;
         eapply transportR in r2;
         eapply (CodRed _ wf rid _) in r2).
-        rasimpl. reflexivity.
-      rasimpl in r2. rewrite 2!scons_eta in r2. assumption.
+        ssimpl. reflexivity.
+      ssimpl in r2. rewrite 2!scons_eta in r2. assumption.
 Qed. *)
 
 Lemma EtaFL
@@ -722,16 +722,16 @@ Proof.
     with (Dom := Dom[σ]) (Dom' := Dom[σ'])
          (Cod := Cod[up_subst σ]) (Cod' := Cod[up_subst σ'])
          (f := f[σ]) (f' := f[σ'])).
-  1-3: rasimpl; reflexivity.
+  1-3: ssimpl; reflexivity.
   - eapply (RDom _ wf). eapply TelRed_irrelevance. eassumption.
   - intros ?*r.
-    rasimpl.
+    ssimpl.
     eapply (RCod _ wf0).
     unshelve econstructor.
     + eapply (RenTelRed _ wf0 _). eapply TelRed_irrelevance. eassumption.
     + eapply transportR.
       unshelve (eapply (LR_R_eqty _ _ eq_refl); eassumption).
-      rasimpl. reflexivity.
+      ssimpl. reflexivity.
   - eapply irrelevance.
     unshelve (eapply (RFun _ wf)).
     assumption.
@@ -865,13 +865,13 @@ Proof.
 
   eexists. unshelve eexists.
   - exact RBB.
-  - intros ?????. rasimpl. eapply transportR.
+  - intros ?????. ssimpl. eapply transportR.
     unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply CastRed).
     + eapply RBB'. exact rσσ'.
     + reflexivity.
     + eapply RAA'. eapply TelRed_irrelevance; eassumption.
     + eapply transportR. unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply Req).
-      rasimpl ; reflexivity. eassumption. eapply TelRed_irrelevance; eassumption.
+      ssimpl ; reflexivity. eassumption. eapply TelRed_irrelevance; eassumption.
     + eapply transportR. unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply Rxx').
       reflexivity. eassumption. eapply TelRed_irrelevance; eassumption.
 Qed.
@@ -889,7 +889,7 @@ Proof.
 
   eexists. unshelve eexists.
   - eapply FLTyReflL. eapply FLTySym. exact RAB.
-  - intros ?????. rasimpl. eapply transportL.
+  - intros ?????. ssimpl. eapply transportL.
     unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply CastReflRed).
     + eapply RAB. exact rσσ'.
     + reflexivity.
@@ -911,7 +911,7 @@ Proof.
 
   eexists. unshelve eexists.
   - exact RB.
-  - intros ?????. rasimpl.
+  - intros ?????. ssimpl.
     assert (TelRed_R RΓ wf σ σ) as rσ. { eapply TelRed_R_reflL. exact rσσ'. }
     unshelve (eapply (irrelevance (l := Large))).
     + eapply RB. exact rσσ'.
@@ -931,7 +931,7 @@ Proof.
 
   eexists. unshelve eexists.
   - exact RB.
-  - intros ?????. rasimpl.
+  - intros ?????. ssimpl.
     assert (TelRed_R RΓ wf σ σ) as rσ. { eapply TelRed_R_reflL. exact rσσ'. }
     eapply transportL.
     unshelve (eapply (LR_R_eqty _ _ eq_refl); cbn; eapply convertIdRed).
@@ -962,45 +962,45 @@ Proof.
 
   eexists ; unshelve eexists.
   - eapply (FLTyReflL (B:=P'[y'..])).
-    intros ? **; rasimpl; eapply RP.
+    intros ? **; ssimpl; eapply RP.
     unshelve econstructor.
     + eapply TelRed_irrelevance; eassumption.
     + eapply irrelevance; unshelve (eapply Ry); tea.
   - intros ? **.
     unshelve (eapply transportR; eapply irrelevance_eq > [|reflexivity|cbn; eapply TranspRed]).
     + exact Large.
-    + rasimpl. eapply RP.
+    + ssimpl. eapply RP.
       unshelve econstructor.
       1: eapply TelRed_irrelevance; eassumption.
       eapply irrelevance; unshelve (eapply Ry); tea.
-    + rasimpl. eapply RP.
+    + ssimpl. eapply RP.
       unshelve econstructor.
       1: eapply TelRed_irrelevance; eassumption.
       eapply irrelevance; unshelve (eapply Ry); tea.
     + eapply RA, TelRed_irrelevance; tea.
     + unshelve (eapply transportR, Rx); tea; eapply TelRed_irrelevance; tea.
-    + rasimpl. eapply RP.
+    + ssimpl. eapply RP.
       unshelve econstructor.
       1: eapply TelRed_irrelevance; eassumption.
       eapply irrelevance; unshelve (eapply Rx); tea.
       1: eapply TelRed_irrelevance; eassumption.
     + unshelve (eapply transportR, Ry); tea; eapply TelRed_irrelevance; tea.
-    + now rasimpl.
-    + intros; rasimpl; unshelve (eapply RP); tea.
+    + now ssimpl.
+    + intros; ssimpl; unshelve (eapply RP); tea.
       unshelve econstructor.
       1: eapply TelRed_irrelevance, RenTelRed; tea.
-      unshelve (eapply transportR, irrelevance_eq > [|reflexivity|tea]; now rasimpl).
-      2: rasimpl; unshelve (eapply RA, RenTelRed; tea; eapply TelRed_irrelevance; tea); tea.
-    + unshelve (eapply transportR, irrelevance_eq > [|reflexivity|eapply Rh]; now rasimpl).
+      unshelve (eapply transportR, irrelevance_eq > [|reflexivity|tea]; now ssimpl).
+      2: ssimpl; unshelve (eapply RA, RenTelRed; tea; eapply TelRed_irrelevance; tea); tea.
+    + unshelve (eapply transportR, irrelevance_eq > [|reflexivity|eapply Rh]; now ssimpl).
       3: tea.
       3: eapply TelRed_irrelevance; tea.
-      2: rasimpl; eapply (FLTyReflL RP).
+      2: ssimpl; eapply (FLTyReflL RP).
       unshelve econstructor.
       1: eapply TelRed_irrelevance; eassumption.
       eapply irrelevance_eq.
       3: cbn; eapply (FLTmReflL _ Rx).
-      1,2: now rasimpl.
-    + unshelve (eapply transportR, irrelevance_eq > [|reflexivity|eapply Rp]; now rasimpl).
+      1,2: now ssimpl.
+    + unshelve (eapply transportR, irrelevance_eq > [|reflexivity|eapply Rp]; now ssimpl).
       3: tea.
       3: eapply TelRed_irrelevance; tea.
       2: eapply (FLTyReflL RId); eapply TelRed_irrelevance; tea.
@@ -1028,7 +1028,7 @@ Proof.
   destruct RPxy as (RΓ6 & RPxy).
 
   eexists ; unshelve eexists.
-  - intros ? **; rasimpl; eapply RP.
+  - intros ? **; ssimpl; eapply RP.
     unshelve econstructor.
     + eapply TelRed_irrelevance; eassumption.
     + eapply irrelevance; unshelve (eapply Ry); tea.
@@ -1036,35 +1036,35 @@ Proof.
     unshelve (eapply irrelevance_eq > [..|cbn;
       eapply (TranspReflRed (A':=A[σ']) _ (x':=x[σ']) _ (P':=P[up_subst σ']) _ _ (h':=h[σ']) _ (y':=y[σ']))]).
       8: exact p[σ'].
-      all: try (now rasimpl).
-    + rasimpl. eapply RP.
+      all: try (now ssimpl).
+    + ssimpl. eapply RP.
       unshelve econstructor.
       1: eapply TelRed_irrelevance; eassumption.
       eapply irrelevance; unshelve (eapply Ry); tea.
     + eapply RA, TelRed_irrelevance; tea.
     + unshelve (eapply transportR, Rx); tea; eapply TelRed_irrelevance; tea.
-    + intros; rasimpl; unshelve (eapply RP); tea.
+    + intros; ssimpl; unshelve (eapply RP); tea.
       unshelve econstructor.
       1: eapply TelRed_irrelevance, RenTelRed; tea.
-      unshelve (eapply transportR, irrelevance_eq > [|reflexivity|tea]; now rasimpl).
-      2: rasimpl; unshelve (eapply RA, RenTelRed; tea; eapply TelRed_irrelevance; tea); tea.
-    + rasimpl. eapply RP.
+      unshelve (eapply transportR, irrelevance_eq > [|reflexivity|tea]; now ssimpl).
+      2: ssimpl; unshelve (eapply RA, RenTelRed; tea; eapply TelRed_irrelevance; tea); tea.
+    + ssimpl. eapply RP.
       unshelve econstructor.
       1: eapply TelRed_irrelevance; eassumption.
       eapply transportR; unshelve (eapply Rx); tea.
       1: eapply TelRed_irrelevance;  eassumption.
-    + unshelve (eapply transportR, irrelevance_eq > [|reflexivity|eapply Rh]; now rasimpl); tea.
+    + unshelve (eapply transportR, irrelevance_eq > [|reflexivity|eapply Rh]; now ssimpl); tea.
       3: eapply TelRed_irrelevance; tea.
-      2: rasimpl; eapply RP; tea.
+      2: ssimpl; eapply RP; tea.
       unshelve econstructor.
       1: eapply TelRed_irrelevance; tea.
-      unshelve (eapply irrelevance_eq > [..|eapply Rx]; now rasimpl); tea.
+      unshelve (eapply irrelevance_eq > [..|eapply Rx]; now ssimpl); tea.
       eapply TelRed_irrelevance; tea.
     + unshelve (eapply irrelevance, Ry); tea.
-    + rasimpl;  hnf in RP.
+    + ssimpl;  hnf in RP.
       unshelve (especialize (RPxy _ wf σ σ _)).
       1: eapply TelRed_irrelevance, TelRed_R_reflL; tea.
-      now rasimpl in RPxy.
+      now ssimpl in RPxy.
     + unshelve (eapply irrelevance, Rp); tea.
       eapply TelRed_irrelevance;  eassumption.
 Qed.

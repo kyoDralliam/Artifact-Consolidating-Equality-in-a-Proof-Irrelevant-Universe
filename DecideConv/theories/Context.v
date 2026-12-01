@@ -54,7 +54,7 @@ Ltac2 solve_inctx () :=
   | [|- in_ctx ?Γ ?n ?outTy ?outS] =>
       if Constr.is_evar outTy then () else
       refine '(eq_rect _ (fun T => in_ctx $Γ $n T $outS) _ $outTy _) > [Control.shelve ()| ..]
-  end > [repeat econstructor; fail|..]; now try (rasimpl).
+  end > [repeat econstructor; fail|..]; now try (ssimpl).
 
 Hint Extern 2 (in_ctx _ _ _ _) => solve_inctx () : typeclass_instances.
 

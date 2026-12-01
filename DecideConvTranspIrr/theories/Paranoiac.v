@@ -854,7 +854,7 @@ Proof.
   1: econstructor; eauto using wf_ren.in_ctx_ren.
   all: try (cbn -[up_ren]; solve [econstructor;
   Control.enter (fun () => match! goal with
-    | [|- _ = _] => subst; now rasimpl
+    | [|- _ = _] => subst; now ssimpl
     | [|- _] =>
       eauto with typing typeclass_instances;
       eauto 20 with typing typeclass_instances
@@ -863,7 +863,7 @@ Proof.
     (* simple apply doesn't want to compute (tPi Dom Cod)⟨?ρ⟩
       and fails to unify *)
     cbn. econstructor.
-    all: try (subst; now rasimpl).
+    all: try (subst; now ssimpl).
     all: try (eauto 20 with typing typeclass_instances; fail).
     now applyFromCtx.
   }
@@ -920,8 +920,8 @@ Lemma wf_subst_in_ctx `(h : ⟦ Γ ⊢s σ ⦂ Δ ⟧) `(x : in_ctx Δ n A s) :
   ⟦ Γ ⊢ σ n ⦂ A[σ] # s ⟧.
 Proof.
   induction x as [A Δ|Δ] in Γ, σ, h |- *.
-  - inversion h; subst; now rasimpl.
-  - rasimpl. change (σ (S _)) with ((scomp sshift σ) n).
+  - inversion h; subst; now ssimpl.
+  - ssimpl. change (σ (S _)) with ((scomp sshift σ) n).
     apply IHx.
     inversion h; now subst.
 Qed.
@@ -932,7 +932,7 @@ Proof.
   constructor.
   + eapply wf_subst_pointwise_eq > [eassumption| ].
     solve_subst_eq.
-  + rasimpl; now cbn.
+  + ssimpl; now cbn.
 Qed.
 
 
@@ -946,12 +946,12 @@ Section Renaming.
 
   Lemma substitute_to_subst ρ {t} :
     t[to_subst ρ] = t⟨ρ⟩.
-  Proof. now rasimpl. Qed.
+  Proof. now ssimpl. Qed.
 
   Lemma wf_subst_ren `(⟦ ⊢ Γ ⟧) `(hρ : Γ ⊢ren ρ ⦂ Δ) : ⟦ Γ ⊢s to_subst ρ ⦂ Δ ⟧.
   Proof.
     induction hρ; constructor; eauto.
-    rasimpl; econstructor; eauto using wfTy_in_ctx.
+    ssimpl; econstructor; eauto using wfTy_in_ctx.
   Qed.
 
   Lemma wf_subst_rscomp `(hρ : Γ' ⊢ren ρ ⦂ Δ) `(⟦ Γ ⊢s σ ⦂ Γ' ⟧) :
@@ -959,7 +959,7 @@ Section Renaming.
   Proof.
     induction hρ; constructor; eauto with boundary.
     unfold rscomp at 1.
-    dispatch⟦@meta_conv⟧ > [ eapply wf_subst_in_ctx; eassumption| now rasimpl].
+    dispatch⟦@meta_conv⟧ > [ eapply wf_subst_in_ctx; eassumption| now ssimpl].
   Qed.
 
   Lemma wf_subst_srcomp `(⟦ ⊢ Γ ⟧) `(hρ : Γ ⊢ren ρ ⦂ Γ') `(h : ⟦ Γ' ⊢s σ ⦂ Δ ⟧) :
@@ -967,7 +967,7 @@ Section Renaming.
   Proof.
     induction h; constructor; eauto.
     unfold srcomp at 1.
-    dispatch⟦@meta_conv⟧ > [dispatch⟦@ren_decl⟧ ; eassumption| now rasimpl].
+    dispatch⟦@meta_conv⟧ > [dispatch⟦@ren_decl⟧ ; eassumption| now ssimpl].
   Qed.
 
   Lemma in_ctx_convctx `(hΓ : ⟦⊢ Γ⟧) `(h : convctx Γ Δ) `(x : in_ctx Δ n A s) : ∑ B : tm, in_ctx Γ n B s × ⟦Γ ⊢ B ≡ A # s⟧.
@@ -986,7 +986,7 @@ Section Renaming.
   Proof.
     induction hρ ; constructor; eauto.
     destruct (in_ctx_convctx hΓ h ltac:(eassumption)) as (B& hinctx & hconv).
-    eapply WfTmConv; try rasimpl; eauto with boundary.
+    eapply WfTmConv; try ssimpl; eauto with boundary.
     eapply wfTmRel; eassumption.
   Qed.
 
@@ -1008,7 +1008,7 @@ Proof. eapply wf_subst_ren; eauto with typing typeclass_instances. Qed.
 
 Lemma wf_subst_zero `(⟦ Γ ⊢ a ⦂ A # s ⟧) : ⟦ Γ ⊢s a .. ⦂ Γ ,, A # s ⟧.
 Proof.
-  apply wf_subst_cons > [apply wf_subst_id|now rasimpl]; boundary.
+  apply wf_subst_cons > [apply wf_subst_id|now ssimpl]; boundary.
 Qed.
 
 (* The "real" wf_subst_up should not take ⟦Γ ⊢ A[σ]⟧ as an hypothesis
@@ -1019,7 +1019,7 @@ Proof.
   inversion H; subst.
   eapply wf_subst_cons.
   - eapply wf_subst_srcomp ; eauto using wf_ren.rshift_wf.
-  - dispatch⟦@meta_conv⟧ > [eapply wfTmRel > [eassumption|econstructor]| now rasimpl].
+  - dispatch⟦@meta_conv⟧ > [eapply wfTmRel > [eassumption|econstructor]| now ssimpl].
 Qed.
 
 (* A variant of wf_subst_up_subst0 for constant types
@@ -1034,7 +1034,7 @@ Qed.
 
 
 Module UpSubstNorm.
-  (* rasimpl normalizes iterated up_subst'
+  (* ssimpl normalizes iterated up_subst'
     to something else, so we record the normal form
     of iterated up_subst' so that we can rewrite
     and use lemmas on up_subst'.  *)
@@ -1067,8 +1067,8 @@ Proof.
   1: cbn; eauto using wf_subst_in_ctx.
   all: cbn -[up_ren]; try (solve [econstructor; eauto using wf_subst_up_subst0 with typing ]).
   (* App cases *)
-  1-2,4: econstructor; eauto using wf_subst_up_subst0 with typing ; subst ; now rasimpl.
-  1: apply ConvTmEta > [.. | apply IHderivation5 |]; eauto using wf_subst_up_subst0 with typing; subst; now rasimpl.
+  1-2,4: econstructor; eauto using wf_subst_up_subst0 with typing ; subst ; now ssimpl.
+  1: apply ConvTmEta > [.. | apply IHderivation5 |]; eauto using wf_subst_up_subst0 with typing; subst; now ssimpl.
   (* tNatElim cases *)
   1-4: Control.enter (fun () => lazy_match! goal with
     | [ _ : ⟦ ?Γ ⊢s ?σ ⦂ ?Γ' ⟧ |- _] =>
@@ -1077,13 +1077,13 @@ Proof.
       assert ⟦$Γ,, tNat # s ,, P[up_subst $σ] # sP ⊢s up_subst (up_subst $σ) ⦂ $Γ',, tNat # s,, P # sP ⟧ by
         eauto 13 using wf_subst_up_subst_cst_ty, wf_subst_up_subst0 with typing
     end;
-    econstructor; eauto 9 using wf_subst_up_subst_cst_ty with typing; subst; now rasimpl).
+    econstructor; eauto 9 using wf_subst_up_subst_cst_ty with typing; subst; now ssimpl).
   (* tEmptyElim cases*)
-  1,2: econstructor; eauto 9 using wf_subst_up_subst_cst_ty, wf_subst_up_subst0 with typing; subst; now rasimpl.
+  1,2: econstructor; eauto 9 using wf_subst_up_subst_cst_ty, wf_subst_up_subst0 with typing; subst; now ssimpl.
   (* tTransp cases *)
-  1,2: econstructor; eauto 9 using wf_subst_up_subst0 with typing; subst; now rasimpl.
-  (econstructor; eauto 9 using wf_subst_up_subst0 with typing) > [|(subst; now rasimpl)..].
-  rewrite H12; rasimpl; eauto.
+  1,2: econstructor; eauto 9 using wf_subst_up_subst0 with typing; subst; now ssimpl.
+  (econstructor; eauto 9 using wf_subst_up_subst0 with typing) > [|(subst; now ssimpl)..].
+  rewrite H12; ssimpl; eauto.
 Qed.
 
 Lemma wf_subst_up_subst `(h : ⟦ Γ ⊢s σ ⦂ Δ ⟧) `(⟦Δ ⊢ A # s⟧) :
@@ -1101,7 +1101,7 @@ Proof.
     1: eapply IHhσ; eassumption.
     solve_subst_eq.
   - unfold scomp at 1.
-    dispatch⟦@meta_conv⟧ > [dispatch⟦@derivation_subst⟧ ; eassumption| now rasimpl].
+    dispatch⟦@meta_conv⟧ > [dispatch⟦@derivation_subst⟧ ; eassumption| now ssimpl].
 Qed.
 
 Lemma chCtx `(h : ⟦j⟧) :
@@ -1117,7 +1117,7 @@ Proof.
   all : intros ? hconv; assert(hΓ : ⟦ ⊢ Γ ⟧) by boundary ;
     pose (d := derivation_subst h (convctx_wf_subst_id (convctx_boundary hconv) hΓ hconv));
     cbn in d;
-    now rasimpl in d.
+    now ssimpl in d.
 Qed.
 
 Instance: Symmetric convctx.
@@ -1164,7 +1164,7 @@ Lemma wf_subst_single `(⟦Γ ⊢ a ⦂ A # s⟧) : ⟦ Γ ⊢s a.. ⦂ Γ,, A #
 Proof.
   eapply wf_subst_cons.
   - eapply wf_subst_id ; boundary.
-  - now rasimpl.
+  - now ssimpl.
 Qed.
 
 (* Inversion lemmas on typing *)
@@ -1304,7 +1304,7 @@ Lemma convTmPiImpredicative
 Proof.
   econstructor; eauto using wfTyU, wfTmPiImpredicative with boundary.
   2: eapply wfTmPiImpredicative > [boundary|].
-  all: dispatch⟦@chCtx⟧ > [boundary| sym; econstructor > [eapply convctx_refl; boundary|tea]].
+  all: dispatch⟦@chCtx⟧ > [boundary| sym; econstructor > [eapply convctx_refl; boundary|tea] ].
 Qed.
 
 
@@ -1371,7 +1371,7 @@ Proof.
   dispatch⟦@meta_conv⟧ > [eapply wfTmApp|].
   + subst. dispatch⟦@meta_conv⟧ > [dispatch⟦@ren_decl⟧; eauto using wf_ren.rshift_wf with typing| reflexivity].
   + fold rename. eapply wfTmVar> [eauto with typing| constructor].
-  + fold rename. now rasimpl.
+  + fold rename. now ssimpl.
 Qed.
 
 Lemma wfTmZero {s} `(⟦ ⊢ Γ⟧) : ⟦ Γ ⊢ tZero ⦂ tNat # s ⟧.
@@ -1416,7 +1416,7 @@ Proof.
   econstructor; eauto using wfTmNatElim, wfTmSucc with boundary typing.
   dispatch⟦@meta_conv⟧.
   dispatch⟦@derivation_subst⟧; eauto with boundary.
-  2: now rasimpl.
+  2: now ssimpl.
   eapply wf_subst_cons >
     [eauto using wf_subst_single with boundary
     | eauto using wfTmNatElim].
@@ -1835,9 +1835,9 @@ Lemma in_ctx_conv_subst `(x : in_ctx Δ n A) :
   forall `(h : ⟦Γ ⊢s σ ≡ σ' ⦂ Δ⟧), ⟦Γ ⊢ σ n ≡ σ' n ⦂ A[σ] # s ⟧.
 Proof.
   induction x; intros.
-  - dependent destruction h; dispatch⟦@meta_conv⟧ > [eassumption| now rasimpl].
+  - dependent destruction h; dispatch⟦@meta_conv⟧ > [eassumption| now ssimpl].
   - dependent destruction h.
-    dispatch⟦@meta_conv⟧ > [ eapply (IHx _ _ _ h) | now rasimpl ].
+    dispatch⟦@meta_conv⟧ > [ eapply (IHx _ _ _ h) | now ssimpl ].
 Qed.
 
 Lemma conv_subst_scons
@@ -1855,7 +1855,7 @@ Proof.
   unfold srcomp at 1.
   dispatch⟦@meta_conv⟧.
   1: dispatch⟦@ren_decl⟧; eauto using wf_ren.rshift_wf with typing.
-  now rasimpl.
+  now ssimpl.
 Qed.
 
 Lemma conv_subst_wk `(h : ⟦Γ ⊢s σ ≡ σ' ⦂ Δ⟧) `(hA : ⟦Γ ⊢ A # s⟧) :
@@ -1895,14 +1895,14 @@ Lemma conv_subst_up_subst `(⟦⊢ Γ⟧) `(hσσ' : ⟦Γ ⊢s σ ≡ σ' ⦂ �
 Proof.
   pose (conv_subst_boundary_l hσσ').
   assert ⟦Γ ⊢ A[σ] # s ⟧ by (dispatch⟦ @derivation_subst ⟧; eassumption).
-  constructor; try rasimpl.
+  constructor; try ssimpl.
   - eapply conv_subst_pointwise.
     1: eapply conv_subst_wk; eassumption.
-    all: now (try rasimpl).
+    all: now (try ssimpl).
   - eapply convTmRefl.
     dispatch⟦@meta_conv⟧ > [eapply wfTmRel|].
     2: econstructor.
-    2: now rasimpl.
+    2: now ssimpl.
     eauto with typing.
 Qed.
 
@@ -1932,7 +1932,7 @@ Local Ltac2 replace_motive () :=
   | [|- ⟦ ?g ⊢ _ ≡ _ # _ ⟧] =>
     let hg := Fresh.in_goal @g in set ($hg:=$g) ;
     lazy_match! goal with
-    | [ _ : ⟦ _ ⊢s ?_σ ≡ ?σ' ⦂ _ ⟧ |- context c [?_σ]] =>
+    | [ _ : ⟦ _ ⊢s ?_σ ≡ ?σ' ⦂ _ ⟧ |- context c [?_σ] ] =>
       lazy_match! Pattern.instantiate c σ' with
       | ⟦ _ ⊢ ?p ≡ ?p' # _ ⟧ =>
         replace_with p' p ; subst $hg
@@ -1952,40 +1952,40 @@ Proof.
   all: try (solve [ tmcstr; eauto with typing boundary ]).
   1-3: tmcstr; eauto 7 using conv_subst_up_subst with typing boundary.
   - eapply convTmAppCongNoBnd; eauto.
-    3: fold (substitute); subst; now rasimpl.
+    3: fold (substitute); subst; now ssimpl.
     2: eauto using conv_subst_up_subst with typing boundary.
     eapply wfTmConv > [| eapply convTySym].
     1: eapply wfTmApp; eapply wfTmConv; eauto with boundary.
     (* Should be an inductive hypothesis associated to a
       premise Γ ⊢ tPi A B *)
     1: eapply convTyPi; fold substitute; eauto 7 using conv_subst_up_subst with typing boundary.
-    replace_motive () > [eauto | subst; now rasimpl].
+    replace_motive () > [eauto | subst; now ssimpl].
   - eapply convTmNatElimCongNoBnd; eauto 9 using conv_subst_up_subst_cst_ty, conv_subst_up_subst with typing boundary.
-    2-4: subst; now rasimpl.
+    2-4: subst; now ssimpl.
     eapply wfTmConv > [eapply wfTmNatElim| eapply convTySym].
     1-3: eauto using conv_subst_up_subst_cst_ty with boundary.
     + eapply wfTmConv > [eauto with boundary|].
-      replace_motive () > [eauto | subst; now rasimpl].
+      replace_motive () > [eauto | subst; now ssimpl].
     + eapply (conv1_decl (j:=@WfTm (_,,_ # _) _ _ _)).
       2: eauto using conv_subst_up_subst_cst_ty with typing boundary.
       eapply wfTmConv >
         [eauto 9 using conv_subst_up_subst_cst_ty, conv_subst_up_subst with typing boundary|].
       replace_motive () > [
         eauto 9 using conv_subst_up_subst_cst_ty, conv_subst_up_subst with typing boundary
-        | subst; now rasimpl].
-    + replace_motive () > [eauto | subst; now rasimpl].
+        | subst; now ssimpl].
+    + replace_motive () > [eauto | subst; now ssimpl].
   - eapply convTmEmptyElimCongNoBnd; eauto 9 using conv_subst_up_subst_cst_ty, conv_subst_up_subst with typing boundary.
-    2: subst ; now rasimpl.
+    2: subst ; now ssimpl.
     eapply wfTmConv > [eapply wfTmEmptyelim| eapply convTySym].
     1-3: eauto using conv_subst_up_subst_cst_ty with boundary.
-    replace_motive () > [eauto | subst; now rasimpl].
+    replace_motive () > [eauto | subst; now ssimpl].
   - trans > [|sym].
     + apply convTmConvert; eauto with boundary.
       apply (derivation_subst H2); eauto with boundary.
     + trans.
       eapply convTmConv; eauto with boundary.
       eapply convTmConvert; eauto with boundary.
-      * trans > [sym; eauto with boundary| trans > [|eauto with boundary]].
+      * trans > [sym; eauto with boundary| trans > [|eauto with boundary] ].
         apply (derivation_subst H2); eauto with boundary.
       * eapply wfTmConv; eauto with boundary.
       * sym; eauto with boundary.
@@ -1993,9 +1993,9 @@ Proof.
         eapply convTmConv; eauto with boundary.
         apply (derivation_subst H2); eauto with boundary.
   - eapply convTmTranspNoBnd; eauto using conv_subst_up_subst with typing boundary.
-    all: subst; rasimpl; eauto.
+    all: subst; ssimpl; eauto.
     2,3: applyFromCtx; eapply conv_subst_scons; tea; eauto.
-    dispatch⟦@meta_conv⟧ > [now applyFromCtx| now rasimpl].
+    dispatch⟦@meta_conv⟧ > [now applyFromCtx| now ssimpl].
   - eapply convTmConv > [eauto|].
     dispatch⟦@derivation_subst⟧; eauto with boundary.
 Qed.
@@ -2020,7 +2020,7 @@ Qed.
 
 Lemma conv_subst_zero `(⟦Γ ⊢ a ≡ a' ⦂ A # s⟧) : ⟦ Γ ⊢s a .. ≡ a' .. ⦂ Γ,, A#s⟧.
 Proof.
-  econstructor > [| cbn ; now rasimpl].
+  econstructor > [| cbn ; now ssimpl].
   eapply conv_subst_refl, wf_subst_id; boundary.
 Qed.
 
@@ -2121,7 +2121,7 @@ Proof.
   eapply tyconv_conv_subst; eauto with typing boundary.
   eapply convTyRefl; eauto with typing boundary.
   eapply conv_subst_scons.
-  rasimpl. tea.
+  ssimpl. tea.
   eapply conv_subst_refl.
   eapply wf_subst_id.
   eauto with typing boundary.

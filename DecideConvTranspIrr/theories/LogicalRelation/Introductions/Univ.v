@@ -75,7 +75,7 @@ Proof.
   { eauto using wfTyEl with typing boundary. }
 
   assert (RCodNow := RCod (Γ ,, Dom # sD) extwf S _ (tRel 0) (tRel 0) ltac2:(apply ReflectVar0; reflexivity)).
-  rasimpl in RCodNow.
+  ssimpl in RCodNow.
   assert (CodConv := LR_RToDecl _ RCodNow).
 
   eapply (@Props.Substitution.chCtx ConvTm) in CodConv as CodConvSym
@@ -111,7 +111,7 @@ Proof.
 
       lr_easy_invert '(UnivRed s wf0).
       lrrdecode (Some @r).
-      rasimpl in r.
+      ssimpl in r.
       assumption.
 Qed.
 
@@ -135,7 +135,7 @@ Proof.
   { eauto with typing boundary. }
 
   assert (RCodNow := RCod (Γ ,, Dom # sD) extwf S _ (tRel 0) (tRel 0) ltac2:(apply ReflectVar0; reflexivity)).
-  rasimpl in RCodNow.
+  ssimpl in RCodNow.
   assert (CodConv := LR_RToDecl _ RCodNow).
 
   eapply (@Props.Substitution.chCtx ConvTm) in CodConv as CodConvSym
