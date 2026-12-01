@@ -79,26 +79,26 @@ We refer to Appendix C for a detailed comparison of the technical differences be
 
 We list here the correspondences for the figure, lemmas and theorems of the paper with the code.
 
-- Decidability of the equality of terms (hence normal forms): DecideConv/theories/Syntax.v#L71
-- Stability of neutral terms by conversion: DecideConv/theories/UnaryNormalization.v#L724
-- Soundness wrt conversion: DecideConv/theories/UnaryNormalization.v#L1034
-- Stability of normal forms by injective renaming: DecideConv/theories/UnaryNormalization.v#L510
-- Determinism: DecideConv/theories/UnaryNormalization.v#L779
-- Definition of the logical relation: DecideConv/theories/LogicalRelation.v#L102
-- Reify-Reflect: DecideConv/theories/LogicalRelation/ReifyReflect.v#L186
-- Symmetry of the logical relation: DecideConv/theories/LogicalRelation/Symmetry.v#L7
-- Transitivity of the logical relation: DecideConv/theories/LogicalRelation/Transitivity.v#L7
-- Transport for the logical relation: DecideConv/theories/LogicalRelation/Transitivity.v#L8
-- Stability of the logical relation by injective renaming: DecideConv/theories/LogicalRelation/Weakening.v#L6
-- Stability of the logical relation by forward reduction: DecideConv/theories/LogicalRelation/Reduction.v#L8
-- Stability of the logical relation by anti-reduction: DecideConv/theories/LogicalRelation/Reduction.v#L34
-- Reducibility of convert: DecideConv/theories/LogicalRelation/Introductions/Convert.v#L1587
-- Reducibility of transp: DecideConv/theories/LogicalRelation/Introductions/IdType.v#L190
-- Fundamental lemma: DecideConv/theories/LogicalRelation/FundamentalLemma.v#L1072
-- Reducibility of well-formed judgements (corollary of the fundamental lemma): DecideConv/theories/Corollaries.v#L10
-- Decidability of conversion: DecideConv/theories/Corollaries.v#L455
-- Absence of transient neutrals: DecideConv/theories/Corollaries.v#L495
-- Injectivity of type formers: DecideConv/theories/Corollaries.v#L175
+- Decidability of the equality of terms (hence normal forms): [DecideConv/theories/Syntax.v#L72](DecideConv/theories/Syntax.v#L72)
+- Stability of neutral terms by conversion: [DecideConv/theories/UnaryNormalization.v#L724](DecideConv/theories/UnaryNormalization.v#L724)
+- Soundness wrt conversion: [DecideConv/theories/UnaryNormalization.v#L1034](DecideConv/theories/UnaryNormalization.v#L1034)
+- Stability of normal forms by injective renaming: [DecideConv/theories/UnaryNormalization.v#L510](DecideConv/theories/UnaryNormalization.v#L510)
+- Determinism: [DecideConv/theories/UnaryNormalization.v#L779](DecideConv/theories/UnaryNormalization.v#L779)
+- Definition of the logical relation: [DecideConv/theories/LogicalRelation.v#L102](DecideConv/theories/LogicalRelation.v#L102)
+- Reify-Reflect: [DecideConv/theories/LogicalRelation/ReifyReflect.v#L186](DecideConv/theories/LogicalRelation/ReifyReflect.v#L186)
+- Symmetry of the logical relation: [DecideConv/theories/LogicalRelation/Symmetry.v#L7](DecideConv/theories/LogicalRelation/Symmetry.v#L7)
+- Transitivity of the logical relation: [DecideConv/theories/LogicalRelation/Transitivity.v#L7](DecideConv/theories/LogicalRelation/Transitivity.v#L7)
+- Transport for the logical relation: [DecideConv/theories/LogicalRelation/Transitivity.v#L8](DecideConv/theories/LogicalRelation/Transitivity.v#L8)
+- Stability of the logical relation by injective renaming: [DecideConv/theories/LogicalRelation/Weakening.v#L6](DecideConv/theories/LogicalRelation/Weakening.v#L6)
+- Stability of the logical relation by forward reduction: [DecideConv/theories/LogicalRelation/Reduction.v#L8](DecideConv/theories/LogicalRelation/Reduction.v#L8)
+- Stability of the logical relation by anti-reduction: [DecideConv/theories/LogicalRelation/Reduction.v#L34](DecideConv/theories/LogicalRelation/Reduction.v#L34)
+- Reducibility of convert: [DecideConv/theories/LogicalRelation/Introductions/Convert.v#L1587](DecideConv/theories/LogicalRelation/Introductions/Convert.v#L1587)
+- Reducibility of transp: [DecideConv/theories/LogicalRelation/Introductions/IdType.v#L190](DecideConv/theories/LogicalRelation/Introductions/IdType.v#L190)
+- Fundamental lemma: [DecideConv/theories/LogicalRelation/FundamentalLemma.v#L1072](DecideConv/theories/LogicalRelation/FundamentalLemma.v#L1072)
+- Reducibility of well-formed judgements (corollary of the fundamental lemma): [DecideConv/theories/Corollaries.v#L10](DecideConv/theories/Corollaries.v#L10)
+- Decidability of conversion: [DecideConv/theories/Corollaries.v#L455](DecideConv/theories/Corollaries.v#L455)
+- Absence of transient neutrals: [DecideConv/theories/Corollaries.v#L495](DecideConv/theories/Corollaries.v#L495)
+- Injectivity of type formers: [DecideConv/theories/Corollaries.v#L175](DecideConv/theories/Corollaries.v#L175)
 
 ### Formalization in folder PropCanon
 
@@ -112,21 +112,21 @@ By printing the assumptions of correctness of erasure (which depends on all othe
 
 #### Propositional canonicity (Section 5)
 
-- Rules for CICobs: PropCanon/theories/Typing.v#L98
-- Injection into CICobs: PropCanon/theories/TranslationToObs.v#L207
-- Weak-head reduction in CICobs: PropCanon/theories/Reduction.v#L22
-- Evaluation in CICobs: PropCanon/theories/Fundamental.v#L140
-- Assumption A: PropCanon/theories/FundamentalCast.v#L24
-- Canonicity for CICobs: PropCanon/theories/Fundamental.v#L217
-- Decoration relation: PropCanon/theories/CDecoration.v#L17
-- Coherence: PropCanon/theories/CDecoration.v#L563
-- Decorating translation: PropCanon/theories/CTranslation.v#L1494
-- Conservativity: PropCanon/theories/CTranslation.v#L2401
-- Propositional canonicity: PropCanon/theories/CTranslation.v#L2437
+- Rules for CICobs: [PropCanon/theories/Typing.v#L98](PropCanon/theories/Typing.v#L98)
+- Injection into CICobs: [PropCanon/theories/TranslationToObs.v#L207](PropCanon/theories/TranslationToObs.v#L207)
+- Weak-head reduction in CICobs: [PropCanon/theories/Reduction.v#L22](PropCanon/theories/Reduction.v#L22)
+- Evaluation in CICobs: [PropCanon/theories/Fundamental.v#L140](PropCanon/theories/Fundamental.v#L140)
+- Assumption A: [PropCanon/theories/FundamentalCast.v#L24](PropCanon/theories/FundamentalCast.v#L24)
+- Canonicity for CICobs: [PropCanon/theories/Fundamental.v#L217](PropCanon/theories/Fundamental.v#L217)
+- Decoration relation: [PropCanon/theories/CDecoration.v#L17](PropCanon/theories/CDecoration.v#L17)
+- Coherence: [PropCanon/theories/CDecoration.v#L563](PropCanon/theories/CDecoration.v#L563)
+- Decorating translation: [PropCanon/theories/CTranslation.v#L1494](PropCanon/theories/CTranslation.v#L1494)
+- Conservativity: [PropCanon/theories/CTranslation.v#L2401](PropCanon/theories/CTranslation.v#L2401)
+- Propositional canonicity: [PropCanon/theories/CTranslation.v#L2437](PropCanon/theories/CTranslation.v#L2437)
 
-#### Correctness of erasure (Section 6)
+#### Correctness of erasure (Section 6)]
 
-- Target language: PropCanon/theories/Erasure.v#L16
-- Erasure function: PropCanon/theories/Erasure.v#L59
-- Evaluation in target language: PropCanon/theories/Erasure.v#L415
-- Correctness of erasure: PropCanon/theories/Erasure.v#L473
+- Target language: [PropCanon/theories/Erasure.v#L16](PropCanon/theories/Erasure.v#L16)
+- Erasure function: [PropCanon/theories/Erasure.v#L59](PropCanon/theories/Erasure.v#L59)
+- Evaluation in target language: [PropCanon/theories/Erasure.v#L415](PropCanon/theories/Erasure.v#L415)
+- Correctness of erasure: [PropCanon/theories/Erasure.v#L473](PropCanon/theories/Erasure.v#L473)
